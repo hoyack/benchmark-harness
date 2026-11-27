@@ -1,0 +1,46 @@
+{
+  "model": "devstral-small-2:latest",
+  "num_ctx": 65536,
+  "levels": [
+    {
+      "target_tokens": 2000,
+      "actual_prompt_tokens": 2279,
+      "gen_tokens": 27,
+      "prefill_tps": 2155.6,
+      "decode_tps": 45.4,
+      "wall_s": 1.7,
+      "processor": "100% GPU",
+      "vram_mib": 31156
+    },
+    {
+      "target_tokens": 8000,
+      "actual_prompt_tokens": 7389,
+      "gen_tokens": 19,
+      "prefill_tps": 3230.5,
+      "decode_tps": 44.4,
+      "wall_s": 2.8,
+      "processor": "100% GPU",
+      "vram_mib": 31180
+    },
+    {
+      "target_tokens": 32000,
+      "actual_prompt_tokens": 27828,
+      "gen_tokens": 27,
+      "prefill_tps": 3017.0,
+      "decode_tps": 37.7,
+      "wall_s": 10.1,
+      "processor": "100% GPU",
+      "vram_mib": 31180
+    },
+    {
+      "target_tokens": 60000,
+      "actual_prompt_tokens": 51673,
+      "gen_tokens": 27,
+      "prefill_tps": 3741.5,
+      "decode_tps": 32.2,
+      "wall_s": 15.0,
+      "processor": "100% GPU",
+      "vram_mib": 31180
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "model": "flint:40b-a2b-qat-int4",
+  "load_failed": true,
+  "error": "requires MLX runtime (Apple Silicon); not loadable on CUDA. Substituted by flint:40b-a2b-q4_1.",
+  "records": []
+}

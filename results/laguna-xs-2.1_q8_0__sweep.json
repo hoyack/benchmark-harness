@@ -1,0 +1,46 @@
+{
+  "model": "laguna-xs-2.1:q8_0",
+  "num_ctx": 65536,
+  "levels": [
+    {
+      "target_tokens": 2000,
+      "actual_prompt_tokens": 1844,
+      "gen_tokens": 200,
+      "prefill_tps": 3868.8,
+      "decode_tps": 120.3,
+      "wall_s": 2.2,
+      "processor": "100% GPU",
+      "vram_mib": 39392
+    },
+    {
+      "target_tokens": 8000,
+      "actual_prompt_tokens": 7187,
+      "gen_tokens": 200,
+      "prefill_tps": 6744.5,
+      "decode_tps": 118.6,
+      "wall_s": 2.8,
+      "processor": "100% GPU",
+      "vram_mib": 39392
+    },
+    {
+      "target_tokens": 32000,
+      "actual_prompt_tokens": 28555,
+      "gen_tokens": 200,
+      "prefill_tps": 6050.7,
+      "decode_tps": 104.1,
+      "wall_s": 6.7,
+      "processor": "100% GPU",
+      "vram_mib": 39392
+    },
+    {
+      "target_tokens": 60000,
+      "actual_prompt_tokens": 53485,
+      "gen_tokens": 200,
+      "prefill_tps": 7044.8,
+      "decode_tps": 92.0,
+      "wall_s": 9.9,
+      "processor": "100% GPU",
+      "vram_mib": 39392
+    }
+  ]
+}

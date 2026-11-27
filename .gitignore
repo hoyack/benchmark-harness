@@ -1,0 +1,12 @@
+# benchmark scratch
+_work/
+venv/
+*.log
+*.stdout
+campaign.pid
+results_v*/
+
+# python
+__pycache__/
+*.py[cod]
+.pytest_cache/

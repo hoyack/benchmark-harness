@@ -1,0 +1,6 @@
+{
+  "model": "inkling-2-mini:latest",
+  "load_failed": true,
+  "error": "requires ollama >= v0.40.18 (installed v0.40.16). Deferred to the post-upgrade round.",
+  "records": []
+}

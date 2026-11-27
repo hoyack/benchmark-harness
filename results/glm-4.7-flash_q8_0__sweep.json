@@ -1,0 +1,46 @@
+{
+  "model": "glm-4.7-flash:q8_0",
+  "num_ctx": 65536,
+  "levels": [
+    {
+      "target_tokens": 2000,
+      "actual_prompt_tokens": 1613,
+      "gen_tokens": 200,
+      "prefill_tps": 3677.9,
+      "decode_tps": 112.2,
+      "wall_s": 2.2,
+      "processor": "100% GPU",
+      "vram_mib": 37060
+    },
+    {
+      "target_tokens": 8000,
+      "actual_prompt_tokens": 6375,
+      "gen_tokens": 200,
+      "prefill_tps": 5916.5,
+      "decode_tps": 103.0,
+      "wall_s": 3.1,
+      "processor": "100% GPU",
+      "vram_mib": 37062
+    },
+    {
+      "target_tokens": 32000,
+      "actual_prompt_tokens": 25421,
+      "gen_tokens": 200,
+      "prefill_tps": 2993.5,
+      "decode_tps": 43.6,
+      "wall_s": 13.1,
+      "processor": "100% GPU",
+      "vram_mib": 37062
+    },
+    {
+      "target_tokens": 60000,
+      "actual_prompt_tokens": 47640,
+      "gen_tokens": 200,
+      "prefill_tps": 2506.5,
+      "decode_tps": 77.1,
+      "wall_s": 21.7,
+      "processor": "100% GPU",
+      "vram_mib": 37062
+    }
+  ]
+}

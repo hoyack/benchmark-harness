@@ -1,0 +1,46 @@
+{
+  "model": "qwen3-coder:latest",
+  "num_ctx": 65536,
+  "levels": [
+    {
+      "target_tokens": 2000,
+      "actual_prompt_tokens": 1616,
+      "gen_tokens": 40,
+      "prefill_tps": 4983.3,
+      "decode_tps": 157.5,
+      "wall_s": 0.6,
+      "processor": "100% GPU",
+      "vram_mib": 28854
+    },
+    {
+      "target_tokens": 8000,
+      "actual_prompt_tokens": 6378,
+      "gen_tokens": 49,
+      "prefill_tps": 9778.9,
+      "decode_tps": 143.0,
+      "wall_s": 1.0,
+      "processor": "100% GPU",
+      "vram_mib": 28870
+    },
+    {
+      "target_tokens": 32000,
+      "actual_prompt_tokens": 25424,
+      "gen_tokens": 43,
+      "prefill_tps": 6775.2,
+      "decode_tps": 106.9,
+      "wall_s": 4.3,
+      "processor": "100% GPU",
+      "vram_mib": 28870
+    },
+    {
+      "target_tokens": 60000,
+      "actual_prompt_tokens": 47643,
+      "gen_tokens": 44,
+      "prefill_tps": 6392.2,
+      "decode_tps": 85.8,
+      "wall_s": 8.1,
+      "processor": "100% GPU",
+      "vram_mib": 28870
+    }
+  ]
+}

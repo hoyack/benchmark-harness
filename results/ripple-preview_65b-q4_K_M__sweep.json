@@ -1,0 +1,46 @@
+{
+  "model": "ripple-preview:65b-q4_K_M",
+  "num_ctx": 65536,
+  "levels": [
+    {
+      "target_tokens": 2000,
+      "actual_prompt_tokens": 1616,
+      "gen_tokens": 119,
+      "prefill_tps": 578.9,
+      "decode_tps": 19.5,
+      "wall_s": 8.9,
+      "processor": "100% GPU",
+      "vram_mib": 45327
+    },
+    {
+      "target_tokens": 8000,
+      "actual_prompt_tokens": 6378,
+      "gen_tokens": 168,
+      "prefill_tps": 1049.8,
+      "decode_tps": 19.3,
+      "wall_s": 14.8,
+      "processor": "100% GPU",
+      "vram_mib": 45326
+    },
+    {
+      "target_tokens": 32000,
+      "actual_prompt_tokens": 25424,
+      "gen_tokens": 168,
+      "prefill_tps": 1101.8,
+      "decode_tps": 18.6,
+      "wall_s": 32.2,
+      "processor": "100% GPU",
+      "vram_mib": 45326
+    },
+    {
+      "target_tokens": 60000,
+      "actual_prompt_tokens": 47643,
+      "gen_tokens": 119,
+      "prefill_tps": 1534.1,
+      "decode_tps": 18.2,
+      "wall_s": 37.8,
+      "processor": "100% GPU",
+      "vram_mib": 45326
+    }
+  ]
+}

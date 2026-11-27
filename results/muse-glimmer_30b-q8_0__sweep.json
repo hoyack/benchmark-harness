@@ -1,0 +1,46 @@
+{
+  "model": "muse-glimmer:30b-q8_0",
+  "num_ctx": 65536,
+  "levels": [
+    {
+      "target_tokens": 2000,
+      "actual_prompt_tokens": 1703,
+      "gen_tokens": 200,
+      "prefill_tps": 1436.7,
+      "decode_tps": 27.7,
+      "wall_s": 8.4,
+      "processor": "100% GPU",
+      "vram_mib": 33671
+    },
+    {
+      "target_tokens": 8000,
+      "actual_prompt_tokens": 6581,
+      "gen_tokens": 200,
+      "prefill_tps": 2489.4,
+      "decode_tps": 27.5,
+      "wall_s": 10.0,
+      "processor": "100% GPU",
+      "vram_mib": 33671
+    },
+    {
+      "target_tokens": 32000,
+      "actual_prompt_tokens": 26091,
+      "gen_tokens": 200,
+      "prefill_tps": 2932.9,
+      "decode_tps": 27.2,
+      "wall_s": 16.5,
+      "processor": "100% GPU",
+      "vram_mib": 33671
+    },
+    {
+      "target_tokens": 60000,
+      "actual_prompt_tokens": 48852,
+      "gen_tokens": 200,
+      "prefill_tps": 4264.6,
+      "decode_tps": 26.9,
+      "wall_s": 19.4,
+      "processor": "100% GPU",
+      "vram_mib": 33671
+    }
+  ]
+}
