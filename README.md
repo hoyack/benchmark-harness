@@ -15,6 +15,16 @@ notes below cost more effort than the code did.
 **[Measured results for 20 models are in RESULTS.md](RESULTS.md)**, with raw
 per-run data for every run in `results/`.
 
+## Also here: whole-system stress tools
+
+`stress/` holds the GPU/CPU/RAM/disk saturation tools built to chase an
+unexplained hard power-off on the same machine (Kernel-Power 41, nine times).
+The useful finding is a negative one: a steady **449 W** across both GPUs with
+CPU, RAM and disk saturated survives indefinitely, while real AI workloads
+drawing a **lower average** (357-380 W mean) are what kill the box. Average
+watts is not the mechanism; current slew rate is. See
+**[stress/README.md](stress/README.md)**.
+
 ## Why not just use published benchmark scores
 
 Across 20 models measured on this harness, vendor positioning had **no**
