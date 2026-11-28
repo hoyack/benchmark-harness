@@ -12,6 +12,9 @@ the box. If you are chasing an unexplained power-off on a multi-GPU
 workstation, the measurement approach here is reusable even though the numbers
 are specific to one machine.
 
+Power and clock tuning commands, with their measured cost, are in
+**[gpu-tuning.md](gpu-tuning.md)**.
+
 ## Reference hardware
 
 Every number in this directory came from this configuration:

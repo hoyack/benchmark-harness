@@ -1,8 +1,8 @@
 #!/bin/bash
 # Reproduce crash CONDITION 2: ComfyUI video diffusion on one GPU while an LLM
 # runs on the other -- the configuration the user reports crashing this machine,
-# and the one documented in thunderclap-render/setup/docker-compose.comfy.yml as
-# having hard-powered-off the box on 2026-11-11.
+# and the one a prior note in the operator's own render-stack compose file
+# recorded as having hard-powered-off the box on 2026-11-11.
 #
 # Deliberately run at the CURRENT 225W caps, which are above the 200W that the
 # compose file prescribes for parallel operation ("untested above 200 W"). The
