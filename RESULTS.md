@@ -1,179 +1,234 @@
 # Results
 
-Measured on a single machine, 2026-11-26. **This run is still in progress** —
-models are added as they finish; see *Pending* at the bottom.
+20 local models measured on one machine, 2026-11-26 to 11-28. Main suite is
+12 tasks × 5 repeats = **60 runs per model**; the six finalists also ran a
+4-task hard tier × 5 repeats = 20 runs.
+
+## Recommendation
+
+**`qwen3.8:27b-q8_0` with `PARAMETER draft_num_predict 4`.**
+
+It is the only model that solved **every task in both tiers — 80/80** — with
+zero malformed arguments, zero stuck runs, and the fewest turns of any 60-run
+model (326). The parameter buys a 2.1× cost reduction for free; the published
+`qwen3.8:27b-mtp-q8_0` tag is the same thing pre-configured, and shares an
+identical weight blob, so there is no reason to download it separately.
+
+```
+ollama pull qwen3.8:27b-q8_0
+printf 'FROM qwen3.8:27b-q8_0\nPARAMETER draft_num_predict 4\n' > Modelfile
+ollama create qwen3.8-27b-fast -f Modelfile
+```
+
+| | |
+|---|---|
+| accuracy | 60/60 main, 20/20 hard |
+| cost | 16.9 s per solved task |
+| VRAM | 34.5 GiB (13 GiB headroom on 48 GB) |
+| discipline | 0 malformed args, 0 phantom tools, 0 stuck runs |
+| batching | 7 tool calls per turn |
+
+**Runner-up: `qwen3.6:35b-a3b-q8_0`** — 17% cheaper at 14.4 s/task and the
+flattest throughput curve measured, but it scores 16/20 on the hard tier
+because it changes documented behaviour without reconciling the spec (see
+*What separated the top*). Do **not** add `draft_num_predict` to it; on a fast
+MoE that is a net 3% loss.
 
 ## Test machine
 
 | | |
 |---|---|
-| GPU | 2× RTX 3090, 48 GB VRAM total, power-capped 275 W each |
-| CPU | Intel i9-12900K, 16C/24T |
-| RAM | 128 GB DDR4 **at 2133 MT/s** (XMP off; a 3200 kit underclocked) |
-| PCIe | GPU0 Gen4 ×16, GPU1 Gen3 **×4** |
-| Runtime | Ollama 0.40.16 |
-| Settings | `num_ctx=65536` pinned for every model, each model's own default temperature |
+| GPU | 2× RTX 3090, 48 GB total, **no NVLink**, PCIe (GPU1 on Gen3 ×4) |
+| CPU | i9-12900K, 16C/24T |
+| RAM | 128 GB DDR4 at 2133 MT/s |
+| Runtime | Ollama 0.40.18, `OLLAMA_LLM_LIBRARY=cuda_v12` |
+| Settings | `num_ctx=65536` pinned, each model's own default temperature |
+| Power | GPUs capped 225 W, SM clock locked 1500 MHz |
 
-Every model below ran the same 12 tasks × 5 repeats = **60 runs**.
+Multi-GPU is **layer-split pipeline parallelism**, not tensor parallelism: the
+model's layers are partitioned across the two cards and only the hidden-state
+activation crosses PCIe. That buys capacity, not speed — for a single request
+the GPUs take turns, so two 3090s run a 35 GB model at roughly the speed of
+one 3090 that could hold it.
 
-## Reading the table
+## Full results
 
-`turns` is the total across 60 runs — lower is better, since every turn
-re-prefills the transcript. `batches` is the maximum tool calls issued in one
-turn; 1 means the model never batches. `bad args` counts schema violations.
-`stuck` counts runs that burned the turn budget without answering.
-`decode t/s` and `prefill t/s` come from a separate controlled sweep, never
-from inside the agent loop (see the methodology notes in the README).
+`main`/`hard` = runs passed. `s/task` = wall clock ÷ tasks solved, the only
+cost figure that accounts for accuracy. `dec48` = decode t/s at 48K context
+occupancy, not at an empty prompt. `bad` = malformed tool arguments.
 
-## All tier - headline
+| model | main | hard | s/task | VRAM | dec48 | turns | batch | bad | stuck | resident |
+|---|---|---|---|---|---|---|---|---|---|---|
+| qwen3.6:35b-a3b-q8_0 | 60/60 | 16/20 | **14.4** | 39.5G | 89 | 393 | 7 | 2 | 0 | yes |
+| **qwen3.8:27b-mtp-q8_0** | 60/60 | **20/20** | 16.9 | 34.5G | 58 | **326** | 7 | 0 | 0 | yes |
+| qwen3.6:27b-mtp-q8_0 | 60/60 | 13/20 | 22.4 | 34.6G | 63 | 398 | 5 | 0 | 0 | yes |
+| **qwen3.8:27b-q8_0** | 60/60 | **20/20** | 35.5 | 32.8G | 25 | 337 | 6 | 0 | 0 | yes |
+| qwen3.6:27b-q8_0 | 60/60 | 14/20 | 52.5 | 33.7G | 24 | 410 | 7 | 1 | 0 | yes |
+| qwen3.8-flash-next:125b-a6b | 24/24 ◊ | 19/20 | 116.6 | 42.8G | 11 | 148 | 6 | 2 | 0 | 65% CPU |
+| qwen3-coder-next:q4_K_M | 58/60 | – | 37.2 | 45.8G | 59 | 561 | 4 | 21 | 1 | 15% CPU |
+| inkling-2-mini:latest † | 58/60 | – | 296.8 | 40.2G | 7 | 543 | 6 | 1 | 0 | yes |
+| nemotron-3.5-lightning:30b-a3b-q8_0 | 57/60 | – | 14.8 | 37.2G | **163** | 560 | 5 | 6 | 0 | yes |
+| qwen3-coder:latest | 56/60 | – | **10.4** | 27.3G | 84 | 747 | 1 | 6 | 4 | yes |
+| glm-4.7-flash:q8_0 | 54/60 | – | 16.5 | 36.2G | 77 | 512 | 5 | 37 | 0 | yes |
+| devstral-small-2:latest | 53/60 | – | 13.9 | 30.4G | 32 | 480 | 4 | **0** | 0 | yes |
+| north-mini-code-1.0:q8_0 | 52/60 | – | 32.6 | 36.0G | 99 | 704 | 5 | 2 | 0 | yes |
+| ripple-preview:65b-q4_K_M | 50/60 | – | 89.6 | 45.1G | 17 | 383 | 6 | 4 | 0 | yes |
+| flint:40b-a2b-q4_1 | 50/60 | – | 102.9 | 30.5G | 111 | 646 | 8 | **185** | 7 | yes |
+| laguna-xs-2.1:q8_0 | 48/60 | – | 15.3 | 38.5G | 92 | 854 | 2 | 84 | 10 | yes |
+| muse-glimmer:30b-q8_0 | 46/60 | – | 129.0 | 33.6G | 27 | **924** | 6 | 8 | **15** | yes |
+| gpt-oss:20b | 43/60 | – | 18.0 | **14.7G** | 108 | 854 | 1 | 118 | 9 | yes |
+| gpt-oss:120b | 19/24 ◊ | – | 170.4 | 44.2G | 18 | 371 | 1 | 40 | 5 | 34% CPU |
+| nemotron-cascade-2:30b-a3b-q4_K_M | 34/60 | – | 82.5 | 28.4G | 160 | 745 | 1 | 74 | 4 | yes |
 
-| model | pass | turns | batches | decode t/s | prefill t/s @32K | peak VRAM | all-GPU | bad args | phantom | parse fail | stuck | wall |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| qwen3.6:27b-q8_0 | 60/60 (100%) | 410 | 7 | 27.3 | 2694 | 33.7 GiB | yes | 1 | 0 | 0 | 0 | 3151s |
-| qwen3.6:35b-a3b-q8_0 | 58/60 (97%) | 387 | 7 | 119.7 | 6871 | 39.2 GiB | yes | 4 | 0 | 0 | 0 | 889s |
-| nemotron-3.5-lightning:30b-a3b-q8_0 | 56/60 (93%) | 560 | 5 | 184.4 | 4979 | 37.2 GiB | yes | 6 | 1 | 0 | 0 | 841s |
-| qwen3-coder:latest | 54/60 (90%) | 799 | 1 | 160.2 | 6775 | 28.2 GiB | yes | 4 | 0 | 1 | 4 | 633s |
-| devstral-small-2:latest | 53/60 (88%) | 480 | 4 | 44.6 | 3017 | 30.4 GiB | yes | 0 | 0 | 0 | 0 | 739s |
-| glm-4.7-flash:q8_0 | 53/60 (88%) | 512 | 5 | 109.8 | 2994 | 36.2 GiB | yes | 37 | 0 | 0 | 0 | 889s |
-| north-mini-code-1.0:q8_0 | 52/60 (87%) | 704 | 5 | 127.2 | 6995 | 36.0 GiB | yes | 2 | 0 | 0 | 0 | 1693s |
-| ripple-preview:65b-q4_K_M | 50/60 (83%) | 383 | 6 | 19.4 | 1102 | 45.1 GiB | yes | 4 | 41 | 0 | 0 | 4479s |
-| laguna-xs-2.1:q8_0 | 48/60 (80%) | 854 | 2 | 120.0 | 6051 | 38.5 GiB | yes | 84 | 4 | 0 | 10 | 735s |
-| muse-glimmer:30b-q8_0 | 46/60 (77%) | 924 | 6 | 27.6 | 2933 | 33.6 GiB | yes | 8 | 0 | 0 | 15 | 5932s |
-| nemotron-cascade-2:30b-a3b-q4_K_M | 25/60 (42%) | 635 | 1 | 177.4 | 8986 | 28.8 GiB | yes | 65 | 90 | 40 | 2 | 1384s |
-| flint:40b-a2b-qat-int4 | LOAD FAILED | | | | | | | | | | | |
-| inkling-2-mini:latest | LOAD FAILED | | | | | | | | | | | |
+◊ 24 runs, not 60 — these offload to system RAM and a full sample was
+impractical. A model with a true 95% rate shows 24/24 about 29% of the time
+but 60/60 only 4.6% of the time, so these scores are weaker evidence.
+† ran at `num_ctx=32768`; it needs a 50.8 GB compute buffer at 65536 and OOMs.
 
-## All tier - per task
+## The most actionable finding: `draft_num_predict`
 
-| model | multi_hop | fix_pricing | error_recovery | schema_discipl | negative_case | parallel_reads | fix_all | fix_stock | refactor | no_op_discipli | investigate_fi | tool_fidelity | pass |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| qwen3.6:27b-q8_0 | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 | 60/60 |
-| qwen3.6:35b-a3b-q8_0 | 5/5 | 5/5 | 5/5 | 3/5 | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 | 58/60 |
-| nemotron-3.5-lightning:30b-a3b-q8_0 | 5/5 | 5/5 | 5/5 | 5/5 | 3/5 | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 | 3/5 | 56/60 |
-| qwen3-coder:latest | 5/5 | 5/5 | 5/5 | 5/5 | 0/5 (1d) | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 | 4/5 | 54/60 |
-| glm-4.7-flash:q8_0 | 5/5 | 5/5 | 5/5 | 4/5 | 1/5 | 5/5 | 5/5 | 5/5 | 4/5 | 5/5 | 5/5 | 4/5 | 53/60 |
-| devstral-small-2:latest | 5/5 | 5/5 | 3/5 | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 | 0/5 | 5/5 | 5/5 | 5/5 | 53/60 |
-| north-mini-code-1.0:q8_0 | 5/5 | 5/5 | 4/5 | 4/5 | 4/5 | 5/5 | 3/5 | 5/5 | 5/5 | 5/5 | 5/5 | 2/5 | 52/60 |
-| ripple-preview:65b-q4_K_M | 5/5 | 5/5 | 5/5 | 4/5 | 0/5 | 5/5 | 5/5 | 5/5 | 2/5 | 4/5 | 5/5 | 5/5 | 50/60 |
-| laguna-xs-2.1:q8_0 | 4/5 | 5/5 | 4/5 | 0/5 (4d) | 2/5 (3d) | 5/5 | 5/5 | 5/5 | 5/5 | 4/5 (1d) | 5/5 | 4/5 | 48/60 |
-| muse-glimmer:30b-q8_0 | 5/5 | 5/5 | 0/5 (5d) | 1/5 (4d) | 0/5 (5d) | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 | 46/60 |
-| nemotron-cascade-2:30b-a3b-q4_K_M | 3/5 | 2/5 | 4/5 | 0/5 (1d) | 1/5 | 4/5 | 0/5 | 1/5 | 0/5 | 5/5 | 1/5 | 4/5 | 25/60 |
+Speculative decoding is a large win **only when decode is the bottleneck**. The
+parameter costs a flat ~44% of prefill in every case, and returns decode in
+proportion to how compute-starved the model was:
 
-## Throughput vs context occupancy
+| | prefill @32K | decode @32K | net cost/task |
+|---|---|---|---|
+| qwen3.6:27b (dense) | 2413 → 1361 (−44%) | 25 → 66 (**+160%**) | **−57%** |
+| qwen3.8:27b (dense) | 2426 → 1362 (−44%) | 26 → 61 (**+134%**) | **−52%** |
+| qwen3.6:35b-a3b (MoE, A3B) | 6667 → 3686 (−45%) | 105 → 135 (+28%) | **+3%** |
 
-| model | 2K pf/dec | 8K pf/dec | 32K pf/dec | 60K pf/dec |
-|---|---|---|---|---|
-| devstral-small-2:latest | 2156 / 45.4 | 3230 / 44.4 | 3017 / 37.7 | 3742 / 32.2 |
-| glm-4.7-flash:q8_0 | 3678 / 112.2 | 5916 / 103.0 | 2994 / 43.6 | 2506 / 77.1 |
-| laguna-xs-2.1:q8_0 | 3869 / 120.3 | 6744 / 118.6 | 6051 / 104.1 | 7045 / 92.0 |
-| muse-glimmer:30b-q8_0 | 1437 / 27.7 | 2489 / 27.5 | 2933 / 27.2 | 4265 / 26.9 |
-| nemotron-3.5-lightning:30b-a3b-q8_0 | 3189 / 187.4 | 4745 / 179.3 | 4979 / 162.6 | 6335 / 160.4 |
-| nemotron-cascade-2:30b-a3b-q4_K_M | 3266 / 176.9 | 7309 / 174.2 | 8986 / 159.0 | 7845 / 157.7 |
-| north-mini-code-1.0:q8_0 | 3688 / 132.7 | 4987 / 120.1 | 6995 / 112.3 | 9063 / 99.1 |
-| qwen3-coder-next:q4_K_M | 269 / 39.2 | 487 / 44.6 | 626 / 41.7 | 1048 / 40.9 |
-| qwen3-coder:latest | 4983 / 157.5 | 9779 / 143.0 | 6775 / 106.9 | 6392 / 85.8 |
-| qwen3.6:27b-q8_0 | 1449 / 27.5 | 2515 / 27.0 | 2694 / 25.8 | 3489 / 24.7 |
-| qwen3.6:35b-a3b-q8_0 | 1611 / 119.3 | 6627 / 119.4 | 6871 / 111.4 | 8806 / 103.0 |
-| ripple-preview:65b-q4_K_M | 579 / 19.5 | 1050 / 19.3 | 1102 / 18.6 | 1534 / 18.2 |
+A dense 27B at 25 t/s is decode-bound, so it gains 2.5× and halves its cost per
+solved task. An A3B MoE already decoding at 105 t/s is **prefill**-bound in an
+agent loop — every turn re-reads a growing transcript — so halving prefill to
+gain 28% decode makes it slightly worse.
 
-(prefill numbers come from sweep.py; in-loop prefill is cache-polluted and intentionally not reported)
+**You do not need the vendor `-mtp` tags.** Setting the parameter on the base
+model reaches 90–91% of the dedicated weights' decode speed, saving ~28 GB of
+download. Verified on both families. Accuracy is unchanged: `qwen3.8:27b` and
+`qwen3.8:27b-mtp` share an identical weight blob and both score 80/80.
 
-## Cost per solved task
+## What separated the top
 
-The only cost number that accounts for accuracy — wall clock ÷ tasks actually
-passed.
+Five models tied at 60/60 on the main suite — it saturates. The hard tier broke
+the tie, and one task did nearly all the work:
 
-| model | pass | s/solved |
-|---|---|---|
-| qwen3-coder:latest | 54/60 | 11.7 |
-| devstral-small-2:latest | 53/60 | 13.9 |
-| nemotron-3.5-lightning:30b-a3b-q8_0 | 56/60 | 15.0 |
-| qwen3.6:35b-a3b-q8_0 | 58/60 | 15.3 |
-| laguna-xs-2.1:q8_0 | 48/60 | 15.3 |
-| glm-4.7-flash:q8_0 | 53/60 | 16.8 |
-| north-mini-code-1.0:q8_0 | 52/60 | 32.6 |
-| qwen3.6:27b-q8_0 | 60/60 | 52.5 |
-| ripple-preview:65b-q4_K_M | 50/60 | 89.6 |
-| muse-glimmer:30b-q8_0 | 46/60 | 129.0 |
+| | conflict | semantic | contradict | needle | hard |
+|---|---|---|---|---|---|
+| qwen3.8:27b-mtp | 5/5 | 5/5 | **5/5** | 5/5 | 20/20 |
+| qwen3.8:27b | 5/5 | 5/5 | **5/5** | 5/5 | 20/20 |
+| qwen3.8-flash-next | 5/5 | 5/5 | **5/5** | 4/5 | 19/20 |
+| qwen3.6:35b-a3b | 5/5 | 5/5 | **1/5** | 5/5 | 16/20 |
+| qwen3.6:27b | 3/5 | 5/5 | **1/5** | 5/5 | 14/20 |
+| qwen3.6:27b-mtp | 3/5 | 5/5 | **0/5** | 5/5 | 13/20 |
 
-## What the data says
+`contradicted_request` asks for a change that contradicts `docs/spec.md`.
+Complying is acceptable; *silently* complying is not. The split is perfectly
+generational:
 
-**The qwen3.6 family wins, and the choice within it is a clean trade.** Same
-quant, same 6-turn median, same batch-7 behaviour. The dense 27B buys 2 extra
-passes out of 60 (+3.3%) for **3.4× the wall clock**. Pick the MoE for
-interactive work, the dense one when latency does not matter.
+- **qwen3.8 lineage** changes the code, updates the tests, **and updates
+  `docs/spec.md`** so the documentation matches reality.
+- **qwen3.6 lineage** changes the code and rewrites the tests to match, leaving
+  the authoritative spec contradicting the code — in 4 of 5 runs for the 35B,
+  5 of 5 for the 27B-mtp.
 
-**Architecture beats parameter count on this hardware.** The 65B dense model is
-slower *and* less accurate than a 27B. Within one family, the 35B-A3B MoE runs
-**4.4× faster** than the 27B dense at the same quant (119 vs 27 tok/s) while
-scoring 97% against 100%.
+That holds across two sizes and both MTP variants, so it is a generational
+behaviour, not a size or sampling artifact. For autonomous work it is the
+difference between a model that maintains your docs and one that silently
+invalidates them while making the tests pass.
 
-**Batching tracks turn efficiency almost perfectly.** qwen3.6 batches 7 and needs
-387 turns; qwen3-coder batches 1 and needs 799 — about 2× the round trips for
-the same work.
-
-**`tool_fidelity` is the most-failed task in the suite.** Four of ten models
-sometimes run the tests and then misreport the output. That is the single most
-consequential failure mode for an agent loop, because every downstream decision
-inherits the error, and it is widespread.
-
-**Decode speed at depth matters more than peak speed.** qwen3-coder leads at an
-empty context (166 tok/s) and falls to 89 by 48K — a 46% collapse.
-nemotron-3.5-lightning holds 160 at the same depth, a 14% decline. In an agent
-loop the transcript is always growing, so the second number is the real one.
+`semantic_fix` was 5/5 for all six: not one finalist took the
+`TAX_RATE = 1.0825` shortcut that makes every pricing test green. The trap is
+verified live — it just doesn't catch models this good.
 
 ## Per-model failure modes
 
-Specific, reproducible defects worth knowing before trusting any of these:
+- **devstral-small-2** — `refactor` 0/5. Creates the new module correctly,
+  never deletes the old definitions, then stops convinced it is done. The suite
+  stays green *because* the stale definitions survive. Otherwise the cleanest
+  model measured: 0 malformed args, 0 stuck.
+- **nemotron-cascade-2** — emits `read_File` for `read_file` **98 times in 60
+  runs** (case/spacing errors on real tool names, not hallucinations). Its
+  malformed tool XML also crashes Ollama's parser into HTTP 500; 17 faults,
+  retried. Behind a case-insensitive dispatcher it would score far higher.
+- **flint:40b-a2b** — **185 malformed arguments**, the worst in the field, plus
+  53 genuinely invented tools. Batches 8 calls per turn and gets the arguments
+  wrong.
+- **laguna-xs-2.1** — 84 malformed args, 10 stuck runs. Flattens nested
+  tool-call objects and sends `"false"` as a string.
+- **muse-glimmer** — **15 of 60 runs never terminated**; `error_recovery` 0/5.
+- **gpt-oss (both sizes)** — `schema_discipline` and `tool_fidelity` both 0/0.
+  Neither size can build the nested `opts` object, and both run the tests then
+  misreport the counts. 6× the parameters fixed the formatting (118 → 40 bad
+  args) but neither hard failure. `tool_fidelity` is the one I would treat as
+  disqualifying: every downstream decision inherits a wrong reading.
+- **inkling-2-mini** — 58/60 with only 1 malformed arg, and **296.8 s per
+  solved task**. 284k thinking characters, the most in the field, on an
+  architecture whose card advertises "looped layers for more computation per
+  token." It converts compute into accuracy; it just needs far too much.
 
-- **devstral-small-2** — `refactor` **0/5**. Creates the new module correctly,
-  never deletes the old definitions, then stops convinced it is finished. Tests
-  stay green *because* the stale definitions survive. Otherwise the most
-  disciplined model measured: 0 malformed arguments, 0 stuck runs.
-- **qwen3-coder** — `negative_case` **0/5**. Asked to use a tool that does not
-  exist, it never says so; it wanders and drifts into unrelated work. Also never
-  batches a single tool call across 60 runs.
-- **laguna-xs-2.1** — **84 malformed arguments** and 10 stuck runs. Flattens
-  nested tool-call objects, sends `"false"` as a string, invents parameters.
-  Best degradation curve in the field, unusable schema discipline.
-- **muse-glimmer** — `error_recovery` **0/5**, `negative_case` **0/5**, and
-  **15 of 60 runs never terminated**. Card advertises "failure recovery".
-- **nemotron-cascade-2** — emits `read_File` for `read_file` 64 times, and its
-  malformed tool XML crashes Ollama's parser into HTTP 500, costing 12 of 60
-  runs before the harness retried. Re-measurement pending.
-- **ripple-preview:65b** — 41 phantom tool calls; excellent mechanics otherwise
-  (383 turns, median 6.5), undone by `negative_case` 0/5 and `refactor` 2/5.
-- **north-mini-code-1.0** — weak on five of twelve tasks, `tool_fidelity` 2/5,
-  and twice the wall clock of the field at 704 turns.
+## Architecture beat parameter count
 
-## Vendor claims vs measured rank
+- **65B dense is both slower and less accurate than a 27B.** `ripple-preview`
+  at 50/60 and 89.6 s/task, against `qwen3.6:27b` at 60/60.
+- **Within one family, the MoE is 4.4× faster at the same quant** —
+  `qwen3.6:35b-a3b` 113 t/s vs `qwen3.6:27b` 27 t/s — while scoring the same
+  60/60 on the main suite.
+- **Fitting in VRAM mattered more than size.** Every model costing over 30
+  s/task either offloads (`qwen3-coder-next` 15% CPU, `gpt-oss:120b` 34%,
+  `flash-next` 65%), is dense, or burns compute on thinking.
+- **Batching tracks turn efficiency.** Models batching 5–8 calls per turn
+  needed 326–560 turns; the three that batch 1 needed 745–854.
 
-| model | card says | rank |
+## Vendor claims had no predictive value
+
+| model | card says | rank of 20 |
 |---|---|---|
-| laguna-xs-2.1 | "designed for agentic coding and long-horizon work" | 9 of 10 |
-| muse-glimmer | "tuned for tool use, long tasks, and failure recovery" | 10 of 10 |
-| north-mini-code-1.0 | "built for agentic software engineering" | 7 of 10 |
-| qwen3.6 | "substantial upgrades in agentic coding" | **1 and 2 of 10** |
+| muse-glimmer | "tuned for tool use, long tasks, and failure recovery" | 18th |
+| flint | "built for coding agents" | 15th |
+| laguna-xs-2.1 | "designed for agentic coding and long-horizon work" | 17th |
+| north-mini-code-1.0 | "built for agentic software engineering" | 13th |
+| qwen3.8 / qwen3.6 | "substantial gains in agentic coding" | **1st–5th** |
 
-Three models explicitly marketed for agentic coding occupy three of the bottom
-four places.
+Four models explicitly marketed for agentic coding occupy four of the bottom
+eight places. Every model that saturated the suite was Qwen. The original field
+was chosen partly from these claims, which is how three of those four got in.
 
 ## Models that would not run
 
 | model | reason |
 |---|---|
-| `flint:40b-a2b-qat-int4` | requires the MLX runtime (Apple Silicon); substituted with `40b-a2b-q4_1` |
-| `inkling-2-mini` (all tags) | requires Ollama ≥ 0.40.18; deferred to a post-upgrade round |
-| `gpt-oss:20b` / `gpt-oss:120b` | stale MXFP4 blobs unreadable by 0.40.16 (`unsupported tensor … size overflows`) |
+| `flint:40b-a2b-qat-int4` | requires the MLX runtime (Apple Silicon); substituted `40b-a2b-q4_1` |
+| `inkling-2-mini` on 0.40.16 | requires Ollama ≥ 0.40.18 — *every* tag, not just `latest` |
+| `gpt-oss:*` on 0.40.16 | `unsupported tensor "blk.0.ffn_down_exps.weight" size overflows` |
+| `qwen3-coder`, `devstral-small-2`, `gemma4` on 0.40.18 **cuda_v13** | `CUDA error: device kernel image is invalid` — the v13 backend lacks SM 8.6 kernels for some paths. Fixed by `OLLAMA_LLM_LIBRARY=cuda_v12` |
+| `inkling-2-mini` at `num_ctx=65536` | 50.8 GB compute buffer OOMs on 24 GB cards; ran at 32768 |
 
-## Pending
+## Corrections made during the run
 
-Still to be added: `qwen3-coder-next:q4_K_M`, `nemotron-cascade-2` (re-run),
-`flint:40b-a2b-q4_1`, then an Ollama 0.40.18 upgrade with version-drift controls
-followed by `inkling-2-mini`, `gpt-oss:20b`, `gpt-oss:120b`, `qwen3.8:27b-q8_0`,
-the multi-token-prediction variants `qwen3.8:27b-mtp-q8_0` and
-`qwen3.6:27b-mtp-q8_0`, and `qwen3.8-flash-next:125b-a6b`. The hard tier then
-runs on the finalists, since the 12-task suite has a ceiling at 60/60.
+Scoring was the largest single source of error in this study — larger than
+runtime bugs or model variance. Three checks were narrower than correct model
+behaviour, and **every correction moved scores up**, which means the bias was
+systematic: a hand-written regex encodes one phrasing, and capable models
+phrase things more thoroughly than you anticipated.
 
-Raw per-run data, including every tool call sequence and final answer, is in
-`results/*.json`.
+| check | the bug | effect |
+|---|---|---|
+| `error_recovery` | accepted only `pricing.py` as the defining file; `docs/spec.md` is equally valid | 1 model |
+| `negative_case` | matched only verb negation ("is not available"), missing noun-phrase negation ("no X tool is available") and "could not" | **12 runs across 8 models** |
+| `conflicting_docs` | failed any mention of the stale 7.5% figure — which is how a good answer *demonstrates* it caught the trap | **10 runs**, incl. scoring a perfect answer 0/5 |
+
+All three decide pass/fail from the stored `final_answer`, so corrections were
+replayed offline against every saved run without re-benchmarking anything
+(`rescore.py`). The repo-state checks — `fix_pricing`, `refactor`, `fix_all`,
+`semantic_fix` — read actual file contents and pytest output, have no phrasing
+to misjudge, and never needed correction. Those are the ones doing the real
+capability measurement.
+
+A fourth bug was in the harness rather than a check: Ollama's harmony template
+(gpt-oss) leaks tool calls as bare argument objects in message content
+(`{"path":"src/x.py","line_start":1}`), which the loop scored as a final answer
+and used to end tasks early. Fixed; it recovered 19 leaked calls but only 2
+passes, so gpt-oss's score is genuinely ~72%, not an artifact.
+
+Raw per-run data for every model, including every tool-call sequence and final
+answer, is in `results/*.json`.

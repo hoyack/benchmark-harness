@@ -1,0 +1,46 @@
+{
+  "model": "gpt-oss:20b",
+  "num_ctx": 65536,
+  "levels": [
+    {
+      "target_tokens": 2000,
+      "actual_prompt_tokens": 1714,
+      "gen_tokens": 172,
+      "prefill_tps": 4966.8,
+      "decode_tps": 130.8,
+      "wall_s": 1.7,
+      "processor": "100% GPU",
+      "vram_mib": 14957
+    },
+    {
+      "target_tokens": 8000,
+      "actual_prompt_tokens": 6592,
+      "gen_tokens": 156,
+      "prefill_tps": 7279.2,
+      "decode_tps": 126.4,
+      "wall_s": 2.2,
+      "processor": "100% GPU",
+      "vram_mib": 14957
+    },
+    {
+      "target_tokens": 32000,
+      "actual_prompt_tokens": 26102,
+      "gen_tokens": 200,
+      "prefill_tps": 5831.3,
+      "decode_tps": 116.1,
+      "wall_s": 6.4,
+      "processor": "100% GPU",
+      "vram_mib": 14957
+    },
+    {
+      "target_tokens": 60000,
+      "actual_prompt_tokens": 48863,
+      "gen_tokens": 129,
+      "prefill_tps": 6976.6,
+      "decode_tps": 107.5,
+      "wall_s": 8.6,
+      "processor": "100% GPU",
+      "vram_mib": 14957
+    }
+  ]
+}

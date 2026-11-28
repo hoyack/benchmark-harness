@@ -1,0 +1,26 @@
+{
+  "model": "inkling-2-mini:latest",
+  "num_ctx": 32768,
+  "levels": [
+    {
+      "target_tokens": 2000,
+      "actual_prompt_tokens": 2435,
+      "gen_tokens": 200,
+      "prefill_tps": 190.8,
+      "decode_tps": 8.9,
+      "wall_s": 35.3,
+      "processor": "2%/98% CPU/GPU",
+      "vram_mib": 39938
+    },
+    {
+      "target_tokens": 8000,
+      "actual_prompt_tokens": 9637,
+      "gen_tokens": 131,
+      "prefill_tps": 216.6,
+      "decode_tps": 7.3,
+      "wall_s": 62.4,
+      "processor": "2%/98% CPU/GPU",
+      "vram_mib": 40690
+    }
+  ]
+}

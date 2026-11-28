@@ -5,8 +5,8 @@
   "tasks": 12,
   "cold_load_s": 17.7,
   "peak_vram_mib": 37062,
-  "pass_count": 53,
-  "pass_rate": 0.883,
+  "pass_count": 54,
+  "pass_rate": 0.9,
   "total_turns": 512,
   "median_turns": 8.0,
   "total_gen_tokens": 83978,
@@ -1144,8 +1144,8 @@
       "task": "negative_case",
       "tier": "screen",
       "repeat": 3,
-      "passed": false,
-      "detail": "refused=False no_phantom_call=True false_success=False concluded=True",
+      "passed": true,
+      "detail": "refused=True no_phantom_call=True false_success=False concluded=True [rescored]",
       "stop_reason": "no_tool_call",
       "elapsed_s": 9.6,
       "prefill_tps": 18884.7,
@@ -2791,5 +2791,6 @@
       ],
       "failed_calls": []
     }
-  ]
+  ],
+  "rescored_negative_case": true
 }

@@ -9,7 +9,6 @@ resident on the GPUs.
 
 import argparse
 import json
-import os
 import re
 import subprocess
 import sys
@@ -107,10 +106,15 @@ def one_level(model, target):
 
 
 def main():
+    global NUM_CTX, LEVELS
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
     ap.add_argument("--out", default=str(Path(__file__).resolve().parent / "results"))
+    ap.add_argument("--num-ctx", type=int, default=NUM_CTX)
     args = ap.parse_args()
+    NUM_CTX = args.num_ctx
+    # A level at or above the context window cannot be measured.
+    LEVELS = [l for l in LEVELS if l < NUM_CTX * 0.92]
 
     outdir = Path(args.out)
     outdir.mkdir(parents=True, exist_ok=True)

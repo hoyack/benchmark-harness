@@ -6,41 +6,41 @@
       "target_tokens": 2000,
       "actual_prompt_tokens": 1812,
       "gen_tokens": 200,
-      "prefill_tps": 1449.3,
-      "decode_tps": 27.5,
-      "wall_s": 8.7,
+      "prefill_tps": 1449.9,
+      "decode_tps": 26.9,
+      "wall_s": 8.8,
       "processor": "100% GPU",
-      "vram_mib": 34448
+      "vram_mib": 33627
     },
     {
       "target_tokens": 8000,
       "actual_prompt_tokens": 7154,
       "gen_tokens": 200,
-      "prefill_tps": 2514.8,
-      "decode_tps": 27.0,
-      "wall_s": 10.3,
+      "prefill_tps": 2304.9,
+      "decode_tps": 26.4,
+      "wall_s": 10.7,
       "processor": "100% GPU",
-      "vram_mib": 34453
+      "vram_mib": 33631
     },
     {
       "target_tokens": 32000,
       "actual_prompt_tokens": 28523,
       "gen_tokens": 200,
-      "prefill_tps": 2693.6,
-      "decode_tps": 25.8,
-      "wall_s": 18.4,
+      "prefill_tps": 2412.9,
+      "decode_tps": 25.3,
+      "wall_s": 19.9,
       "processor": "100% GPU",
-      "vram_mib": 34457
+      "vram_mib": 33635
     },
     {
       "target_tokens": 60000,
       "actual_prompt_tokens": 53452,
       "gen_tokens": 200,
-      "prefill_tps": 3489.1,
-      "decode_tps": 24.7,
-      "wall_s": 23.6,
+      "prefill_tps": 3136.9,
+      "decode_tps": 24.2,
+      "wall_s": 25.6,
       "processor": "100% GPU",
-      "vram_mib": 34457
+      "vram_mib": 33635
     }
   ]
 }

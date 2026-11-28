@@ -1,0 +1,46 @@
+{
+  "model": "qwen3.8-flash-next:125b-a6b-q4_K_M",
+  "num_ctx": 65536,
+  "levels": [
+    {
+      "target_tokens": 2000,
+      "actual_prompt_tokens": 1812,
+      "gen_tokens": 154,
+      "prefill_tps": 261.6,
+      "decode_tps": 11.4,
+      "wall_s": 20.5,
+      "processor": "65%/35% CPU/GPU",
+      "vram_mib": 43774
+    },
+    {
+      "target_tokens": 8000,
+      "actual_prompt_tokens": 7154,
+      "gen_tokens": 154,
+      "prefill_tps": 408.4,
+      "decode_tps": 12.0,
+      "wall_s": 30.4,
+      "processor": "65%/35% CPU/GPU",
+      "vram_mib": 43776
+    },
+    {
+      "target_tokens": 32000,
+      "actual_prompt_tokens": 28523,
+      "gen_tokens": 166,
+      "prefill_tps": 439.0,
+      "decode_tps": 12.2,
+      "wall_s": 78.6,
+      "processor": "65%/35% CPU/GPU",
+      "vram_mib": 43776
+    },
+    {
+      "target_tokens": 60000,
+      "actual_prompt_tokens": 53452,
+      "gen_tokens": 176,
+      "prefill_tps": 677.5,
+      "decode_tps": 11.0,
+      "wall_s": 95.0,
+      "processor": "65%/35% CPU/GPU",
+      "vram_mib": 43776
+    }
+  ]
+}

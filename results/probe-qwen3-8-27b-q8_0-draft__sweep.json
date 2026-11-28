@@ -1,0 +1,46 @@
+{
+  "model": "probe-qwen3-8-27b-q8_0-draft",
+  "num_ctx": 65536,
+  "levels": [
+    {
+      "target_tokens": 2000,
+      "actual_prompt_tokens": 1812,
+      "gen_tokens": 162,
+      "prefill_tps": 1118.4,
+      "decode_tps": 59.8,
+      "wall_s": 4.4,
+      "processor": "100% GPU",
+      "vram_mib": 35401
+    },
+    {
+      "target_tokens": 8000,
+      "actual_prompt_tokens": 7154,
+      "gen_tokens": 162,
+      "prefill_tps": 1465.4,
+      "decode_tps": 56.9,
+      "wall_s": 7.8,
+      "processor": "100% GPU",
+      "vram_mib": 35403
+    },
+    {
+      "target_tokens": 32000,
+      "actual_prompt_tokens": 28523,
+      "gen_tokens": 180,
+      "prefill_tps": 1362.2,
+      "decode_tps": 60.5,
+      "wall_s": 24.1,
+      "processor": "100% GPU",
+      "vram_mib": 35409
+    },
+    {
+      "target_tokens": 60000,
+      "actual_prompt_tokens": 53452,
+      "gen_tokens": 128,
+      "prefill_tps": 1729.8,
+      "decode_tps": 59.3,
+      "wall_s": 33.4,
+      "processor": "100% GPU",
+      "vram_mib": 35409
+    }
+  ]
+}

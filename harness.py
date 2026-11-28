@@ -51,6 +51,40 @@ TEXT_TOOL_CALL = re.compile(
     re.IGNORECASE,
 )
 
+# Union of every tool's parameter names, used to recognise a leaked argument
+# object (see looks_like_leaked_args).
+TOOL_PARAM_NAMES = set()
+for _t in TL.TOOL_SCHEMAS:
+    TOOL_PARAM_NAMES.update((_t["function"]["parameters"].get("properties") or {}).keys())
+
+
+def looks_like_leaked_args(content):
+    """True when content is just a tool call's ARGUMENT object, with no name.
+
+    Ollama's harmony template (gpt-oss) leaks these: the model emits
+    {"path": "src/x.py", "line_start": 1} as plain message content and the
+    parser never lifts it into tool_calls. The regex above only catches leaks
+    that carry a tool name or XML wrapper, so without this check the loop
+    scores the fragment as a final answer and ends the task at the first
+    occurrence.
+
+    Real leaks mix known parameters with invented ones ("line_start",
+    "line_end"), so requiring EVERY key to be known rejects the actual cases.
+    One known parameter is enough: a genuine final answer to these tasks is
+    prose, not a bare object keyed by "path" or "pattern".
+    """
+    text = (content or "").strip()
+    if not (text.startswith("{") and text.endswith("}")):
+        return False
+    try:
+        obj = json.loads(text)
+    except Exception:
+        return False
+    if not isinstance(obj, dict) or not obj:
+        return False
+    return bool(set(obj.keys()) & TOOL_PARAM_NAMES)
+
+
 NUDGE = (
     "Your last message contained a tool call written as text rather than issued "
     "through the tool-calling interface, so it was not executed. Re-issue it as "
@@ -234,7 +268,8 @@ def run_task(model, task, repo, python_exe):
 
         if not calls:
             content = msg.get("content") or ""
-            if TEXT_TOOL_CALL.search(content) and nudges_left > 0:
+            leaked = TEXT_TOOL_CALL.search(content) or looks_like_leaked_args(content)
+            if leaked and nudges_left > 0:
                 # The runtime leaked a tool call as text. Count it against the
                 # model's reliability, then nudge rather than scoring this
                 # fragment as a final answer.
@@ -365,6 +400,7 @@ def prepare_repo(fixture: Path, work: Path, variant, setup=None):
 
 
 def main():
+    global NUM_CTX
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
     ap.add_argument("--tier", default="screen",
@@ -372,7 +408,12 @@ def main():
     ap.add_argument("--repeats", type=int, default=1)
     ap.add_argument("--python", default=sys.executable)
     ap.add_argument("--out", default=str(HERE / "results"))
+    # Some models cannot allocate their compute buffer at 65536 on 24GB
+    # cards (inkling-2-mini needs 50.8GB there). Running them at a smaller
+    # context is better than dropping them; the report footnotes it.
+    ap.add_argument("--num-ctx", type=int, default=NUM_CTX)
     args = ap.parse_args()
+    NUM_CTX = args.num_ctx
 
     fixture = HERE / "fixture"
     workroot = HERE / "_work"
@@ -470,6 +511,7 @@ def main():
     summary = {
         "model": args.model,
         "tier": args.tier,
+        "num_ctx": NUM_CTX,
         "repeats": args.repeats,
         "tasks": len(selected),
         "cold_load_s": round(load_s, 1),

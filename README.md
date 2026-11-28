@@ -12,17 +12,17 @@ Built to answer one question on one machine (2× RTX 3090, 48 GB VRAM): *which
 local model should I run for agentic work?* Published because the methodology
 notes below cost more effort than the code did.
 
-**[Measured results for 10 models are in RESULTS.md](RESULTS.md)**, with raw
-per-run data in `results/`.
+**[Measured results for 20 models are in RESULTS.md](RESULTS.md)**, with raw
+per-run data for every run in `results/`.
 
 ## Why not just use published benchmark scores
 
-Across 12 models measured on this harness, vendor positioning had **no**
+Across 20 models measured on this harness, vendor positioning had **no**
 predictive value — arguably negative. Three models whose cards advertise agentic
 coding ("designed for agentic coding and long-horizon work", "built for agentic
 software engineering", "tuned for tool use, long tasks, and failure recovery")
-all landed in the bottom four. The family that won says only "substantial
-upgrades in agentic coding".
+all landed in the bottom eight. Every model that saturated the suite was Qwen,
+whose card says only "substantial gains in agentic coding".
 
 Concrete failures that no leaderboard number surfaced:
 
@@ -34,6 +34,11 @@ Concrete failures that no leaderboard number surfaced:
   Terminal-Bench figure.
 - A 30B model emits `read_File` instead of `read_file` 64 times in 60 runs.
 - A 65B dense model is both slower *and* less accurate than a 27B.
+- One config line (`draft_num_predict`) halves cost per solved task on a dense
+  model with zero accuracy change -- and makes a fast MoE slightly *worse*,
+  because the two are bottlenecked on different phases.
+- Five models tied at 60/60 on the main suite; what separated them was whether
+  they update the spec after changing the behaviour it documents.
 
 ## What it measures
 

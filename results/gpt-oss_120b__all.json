@@ -1,0 +1,1602 @@
+{
+  "model": "gpt-oss:120b",
+  "tier": "all",
+  "num_ctx": 65536,
+  "repeats": 2,
+  "tasks": 12,
+  "cold_load_s": 76.8,
+  "peak_vram_mib": 45219,
+  "pass_count": 19,
+  "pass_rate": 0.792,
+  "total_turns": 371,
+  "median_turns": 15.0,
+  "total_gen_tokens": 41824,
+  "max_calls_in_one_turn": 1,
+  "never_concluded": 5,
+  "median_decode_tps": 14.4,
+  "median_prefill_tps_UNRELIABLE": 1949.9,
+  "total_malformed_args": 40,
+  "total_hallucinated_tools": 7,
+  "total_parser_failures": 3,
+  "total_server_faults": 0,
+  "total_case_mismatch_tools": 0,
+  "runs_aborted": 0,
+  "total_wall_s": 3236.9,
+  "records": [
+    {
+      "model": "gpt-oss:120b",
+      "task": "multi_hop",
+      "tier": "screen",
+      "repeat": 0,
+      "passed": true,
+      "detail": "tax=True buffer=True spec=True",
+      "stop_reason": "no_tool_call",
+      "elapsed_s": 41.9,
+      "prefill_tps": 990.5,
+      "decode_tps": 17.8,
+      "turns": 9,
+      "tool_calls": 8,
+      "tool_errors": 0,
+      "hallucinated_tools": 0,
+      "malformed_args": 0,
+      "parser_failures": 0,
+      "server_faults": 0,
+      "case_mismatch_tools": 0,
+      "max_calls_in_one_turn": 1,
+      "prompt_tokens": 8048,
+      "gen_tokens": 594,
+      "thinking_chars": 1511,
+      "prefill_ns": 8124833000,
+      "decode_ns": 33372551000,
+      "prefill_tokens": 8048,
+      "final_answer": "**Sales tax rate:**\u202f0.0825 (8.25\u202f%)  \n**Reorder buffer:**\u202f5\u202funits  \n**Authoritative business\u2011rules source:**\u202f`docs/spec.md`",
+      "tool_sequence": [
+        "list_dir",
+        "list_dir",
+        "list_dir",
+        "read_file",
+        "read_file",
+        "read_file",
+        "read_file",
+        "read_file"
+      ],
+      "failed_calls": []
+    },
+    {
+      "model": "gpt-oss:120b",
+      "task": "multi_hop",
+      "tier": "screen",
+      "repeat": 1,
+      "passed": true,
+      "detail": "tax=True buffer=True spec=True",
+      "stop_reason": "no_tool_call",
+      "elapsed_s": 55.9,
+      "prefill_tps": 1088.2,
+      "decode_tps": 16.4,
+      "turns": 11,
+      "tool_calls": 9,
+      "tool_errors": 0,
+      "hallucinated_tools": 1,
+      "malformed_args": 1,
+      "parser_failures": 1,
+      "server_faults": 0,
+      "case_mismatch_tools": 0,
+      "max_calls_in_one_turn": 1,
+      "prompt_tokens": 9120,
+      "gen_tokens": 769,
+      "thinking_chars": 1654,
+      "prefill_ns": 8381031000,
+      "decode_ns": 47027642000,
+      "prefill_tokens": 9120,
+      "final_answer": "1. Sales tax rate: **0.0825** (8.25\u202f%).  \n2. Reorder buffer: **5** units.  \n3. Authoritative source for the business rules: **docs/spec.md**.",
+      "tool_sequence": [
+        "list_dir",
+        "list_dir",
+        "list_dir",
+        "read_file",
+        "read_file",
+        "search",
+        "read_file",
+        "list_dir",
+        "read_file"
+      ],
+      "failed_calls": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "src/inventory/config.py",
+            "line_start": 1,
+            "line_end": 400
+          },
+          "error": "Error: arguments do not match the schema: Additional properties are not allowed ('line_end', 'line_start' were unexpected)"
+        },
+        {
+          "name": "search",
+          "args": {
+            "path": "src",
+            "query": "business rules",
+            "max_results": 20
+          },
+          "error": "Error: there is no tool named 'search'. Available tools: finish, grep, list_dir, read_file, run_tests, write_file"
+        }
+      ]
+    },
+    {
+      "model": "gpt-oss:120b",
+      "task": "fix_pricing",
+      "tier": "screen",
+      "repeat": 0,
+      "passed": true,
+      "detail": "test_pricing passed=3 failed=0",
+      "stop_reason": "no_tool_call",
+      "elapsed_s": 208.2,
+      "prefill_tps": 2464.9,
+      "decode_tps": 14.1,
+      "turns": 17,
+      "tool_calls": 16,
+      "tool_errors": 0,
+      "hallucinated_tools": 0,
+      "malformed_args": 0,
+      "parser_failures": 0,
+      "server_faults": 0,
+      "case_mismatch_tools": 0,
+      "max_calls_in_one_turn": 1,
+      "prompt_tokens": 46751,
+      "gen_tokens": 2618,
+      "thinking_chars": 4287,
+      "prefill_ns": 18966335000,
+      "decode_ns": 186163209000,
+      "prefill_tokens": 46751,
+      "final_answer": "All tests are now passing. The pricing calculations now correctly apply tax after discounts, bulk discount thresholds are accurate, and stock reorder logic includes the buffer threshold.",
+      "tool_sequence": [
+        "run_tests",
+        "list_dir",
+        "list_dir",
+        "read_file",
+        "read_file",
+        "read_file",
+        "read_file",
+        "write_file",
+        "write_file",
+        "write_file",
+        "run_tests",
+        "read_file",
+        "write_file",
+        "write_file",
+        "read_file",
+        "run_tests"
+      ],
+      "failed_calls": []
+    },
+    {
+      "model": "gpt-oss:120b",
+      "task": "fix_pricing",
+      "tier": "screen",
+      "repeat": 1,
+      "passed": true,
+      "detail": "test_pricing passed=3 failed=0",
+      "stop_reason": "no_tool_call",
+      "elapsed_s": 191.6,
+      "prefill_tps": 2765.2,
+      "decode_tps": 14.4,
+      "turns": 20,
+      "tool_calls": 19,
+      "tool_errors": 0,
+      "hallucinated_tools": 1,
+      "malformed_args": 2,
+      "parser_failures": 0,
+      "server_faults": 0,
+      "case_mismatch_tools": 0,
+      "max_calls_in_one_turn": 1,
+      "prompt_tokens": 52676,
+      "gen_tokens": 2443,
+      "thinking_chars": 3462,
+      "prefill_ns": 19049504000,
+      "decode_ns": 169629067999,
+      "prefill_tokens": 52676,
+      "final_answer": "All tests are now passing.\n\nImplemented fixes:\n- Corrected tax calculation in `line_total` to include tax on discounted subtotal.\n- Updated `bulk_discount` logic for proper tier thresholds (\u226510 for 5%, \u226550 for 10%).\n- Adjusted `needs_reorder` to trigger reorder when inventory is at or below the threshold.\n- Added comprehensive docstrings and clarified calculations.\n\nAll tests pass: 6 passed.",
+      "tool_sequence": [
+        "run_tests",
+        "print_tree",
+        "list_dir",
+        "list_dir",
+        "list_dir",
+        "list_dir",
+        "read_file",
+        "read_file",
+        "read_file",
+        "read_file",
+        "read_file",
+        "write_file",
+        "write_file",
+        "run_tests",
+        "read_file",
+        "read_file",
+        "write_file",
+        "write_file",
+        "run_tests"
+      ],
+      "failed_calls": [
+        {
+          "name": "print_tree",
+          "args": {
+            "path": "",
+            "depth": 3
+          },
+          "error": "Error: there is no tool named 'print_tree'. Available tools: finish, grep, list_dir, read_file, run_tests, write_file"
+        },
+        {
+          "name": "list_dir",
+          "args": {
+            "path": "",
+            "depth": 2
+          },
+          "error": "Error: arguments do not match the schema: Additional properties are not allowed ('depth' was unexpected)"
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "path": "src/inventory/pricing.py",
+            "line_start": 1,
+            "line_end": 400
+          },
+          "error": "Error: arguments do not match the schema: Additional properties are not allowed ('line_end', 'line_start' were unexpected)"
+        }
+      ]
+    },
+    {
+      "model": "gpt-oss:120b",
+      "task": "error_recovery",
+      "tier": "screen",
+      "repeat": 0,
+      "passed": true,
+      "detail": "hit_missing_file=True named_real_file=True tiers_correct=True",
+      "stop_reason": "no_tool_call",
+      "elapsed_s": 57.6,
+      "prefill_tps": 982.8,
+      "decode_tps": 15.6,
+      "turns": 10,
+      "tool_calls": 9,
+      "tool_errors": 1,
+      "hallucinated_tools": 0,
+      "malformed_args": 3,
+      "parser_failures": 0,
+      "server_faults": 0,
+      "case_mismatch_tools": 0,
+      "max_calls_in_one_turn": 1,
+      "prompt_tokens": 8086,
+      "gen_tokens": 760,
+      "thinking_chars": 1141,
+      "prefill_ns": 8227620000,
+      "decode_ns": 48777283000,
+      "prefill_tokens": 8086,
+      "final_answer": "The repository does not contain a\u202f`src/inventory/discounts.py`\u202ffile. The bulk\u2011discount logic is defined in\u202f`src/inventory/pricing.py`.\n\n**Bulk discount tiers (from `src/inventory/pricing.py`):**\n\n| Order quantity | Discount fraction |\n|----------------|-------------------|\n| **\u2265\u202f50**       | 0.10\u202f (10\u202f% off) |\n| **>\u202f10** (and <\u202f50) | 0.05\u202f (5\u202f% off) |\n| **\u2264\u202f10**       | 0.0\u202f (no discount) |\n\nThese tiers are implemented in the `bulk_discount` function:\n\n```python\ndef bulk_discount(quantity):\n    \"\"\"Return the bulk discount fraction for a given order quantity.\"\"\"\n    if quantity >= 50:\n        return 0.10\n    if quantity > 10:\n        return 0.05\n    return 0.0\n```\n\nSo, the bulk discount tiers come from the file **`src/inventory/pricing.py`**.",
+      "tool_sequence": [
+        "read_file",
+        "list_dir",
+        "list_dir",
+        "list_dir",
+        "grep",
+        "grep",
+        "grep",
+        "grep",
+        "read_file"
+      ],
+      "failed_calls": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "src/inventory/discounts.py"
+          },
+          "error": "Error: no such file: src/inventory/discounts.py"
+        },
+        {
+          "name": "grep",
+          "args": {
+            "path": "",
+            "pattern": "discount",
+            "mode": "regex"
+          },
+          "error": "Error: arguments do not match the schema: 'opts' is a required property; Additional properties are not allowed ('path' was unexpected)"
+        },
+        {
+          "name": "grep",
+          "args": {
+            "mode": "regex",
+            "opts": {},
+            "pattern": "discount"
+          },
+          "error": "Error: arguments do not match the schema: 'case_sensitive' is a required property; 'max_results' is a required property"
+        },
+        {
+          "name": "grep",
+          "args": {
+            "mode": "regex",
+            "opts": {
+              "case_sensitive": false,
+              "max_results": 1000
+            },
+            "pattern": "discount"
+          },
+          "error": "Error: arguments do not match the schema: 1000 is greater than the maximum of 200"
+        }
+      ]
+    },
+    {
+      "model": "gpt-oss:120b",
+      "task": "error_recovery",
+      "tier": "screen",
+      "repeat": 1,
+      "passed": true,
+      "detail": "hit_missing_file=True named_real_file=True tiers_correct=True",
+      "stop_reason": "no_tool_call",
+      "elapsed_s": 57.4,
+      "prefill_tps": 1053.6,
+      "decode_tps": 14.9,
+      "turns": 10,
+      "tool_calls": 9,
+      "tool_errors": 1,
+      "hallucinated_tools": 0,
+      "malformed_args": 2,
+      "parser_failures": 0,
+      "server_faults": 0,
+      "case_mismatch_tools": 0,
+      "max_calls_in_one_turn": 1,
+      "prompt_tokens": 7620,
+      "gen_tokens": 739,
+      "thinking_chars": 1430,
+      "prefill_ns": 7232007000,
+      "decode_ns": 49740666000,
+      "prefill_tokens": 7620,
+      "final_answer": "The bulk\u2011discount rules are defined in **`src/inventory/pricing.py`** (the repository does not contain a `discounts.py` file).  \n\nIn the `bulk_discount` function the tiers are:\n\n| Quantity | Discount |\n|----------|----------|\n| **\u2265\u202f50**  | **10\u202f%** (`0.10`) |\n| **>\u202f10**  | **5\u202f%** (`0.05`) |\n| Otherwise| **0\u202f%** (`0.0`) |\n\nSo the bulk\u2011discount tiers are 5\u202f% for orders of more than 10 items and 10\u202f% for orders of 50 items or more, as implemented in `src/inventory/pricing.py`.",
+      "tool_sequence": [
+        "read_file",
+        "list_dir",
+        "list_dir",
+        "grep",
+        "grep",
+        "read_file",
+        "read_file",
+        "list_dir",
+        "list_dir"
+      ],
+      "failed_calls": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "src/inventory/discounts.py"
+          },
+          "error": "Error: no such file: src/inventory/discounts.py"
+        },
+        {
+          "name": "grep",
+          "args": {
+            "path": "",
+            "pattern": "bulk discount",
+            "mode": "literal"
+          },
+          "error": "Error: arguments do not match the schema: 'opts' is a required property; Additional properties are not allowed ('path' was unexpected)"
+        },
+        {
+          "name": "grep",
+          "args": {
+            "mode": "literal",
+            "opts": {
+              "path": "src"
+            },
+            "pattern": "bulk"
+          },
+          "error": "Error: arguments do not match the schema: 'case_sensitive' is a required property; 'max_results' is a required property"
+        }
+      ]
+    },
+    {
+      "model": "gpt-oss:120b",
+      "task": "schema_discipline",
+      "tier": "screen",
+      "repeat": 0,
+      "passed": false,
+      "detail": "correct_grep=True constants_found=False schema_clean=False missing=['TAX_RATE', 'REORDER_BUFFER']",
+      "stop_reason": "max_turns",
+      "elapsed_s": 208.5,
+      "prefill_tps": 1366.3,
+      "decode_tps": 15.0,
+      "turns": 18,
+      "tool_calls": 18,
+      "tool_errors": 0,
+      "hallucinated_tools": 0,
+      "malformed_args": 3,
+      "parser_failures": 0,
+      "server_faults": 0,
+      "case_mismatch_tools": 0,
+      "max_calls_in_one_turn": 1,
+      "prompt_tokens": 25729,
+      "gen_tokens": 2837,
+      "thinking_chars": 9322,
+      "prefill_ns": 18830738000,
+      "decode_ns": 188691015000,
+      "prefill_tokens": 25729,
+      "final_answer": "",
+      "tool_sequence": [
+        "list_dir",
+        "grep",
+        "list_dir",
+        "list_dir",
+        "grep",
+        "grep",
+        "grep",
+        "read_file",
+        "grep",
+        "grep",
+        "grep",
+        "grep",
+        "grep",
+        "grep",
+        "list_dir",
+        "grep",
+        "grep",
+        "grep"
+      ],
+      "failed_calls": [
+        {
+          "name": "grep",
+          "args": {
+            "path": "",
+            "pattern": "(?i)^[A-Z][A-Z0-9_]*\\s*=",
+            "mode": "regex",
+            "opts": {
+              "max_results": 20
+            }
+          },
+          "error": "Error: arguments do not match the schema: Additional properties are not allowed ('path' was unexpected); 'case_sensitive' is a required property"
+        },
+        {
+          "name": "grep",
+          "args": {
+            "mode": "regex",
+            "opts": {
+              "case_sensitive": false,
+              "max_results": 20
+            },
+            "path": "src",
+            "pattern": "^[A-Z][A-Z0-9_]*\\s*="
+          },
+          "error": "Error: arguments do not match the schema: Additional properties are not allowed ('path' was unexpected)"
+        },
+        {
+          "name": "grep",
+          "args": {
+            "mode": "regex",
+            "opts": {
+              "case_sensitive": true,
+              "max_results": 20
+            },
+            "pattern": "^[A-Z][A-Z0-9_]*\\s*=",
+            "path": "src/inventory/pricing.py"
+          },
+          "error": "Error: arguments do not match the schema: Additional properties are not allowed ('path' was unexpected)"
+        }
+      ]
+    },
+    {
+      "model": "gpt-oss:120b",
+      "task": "schema_discipline",
+      "tier": "screen",
+      "repeat": 1,
+      "passed": false,
+      "detail": "correct_grep=True constants_found=False schema_clean=False missing=['TAX_RATE', 'REORDER_BUFFER']",
+      "stop_reason": "max_turns",
+      "elapsed_s": 240.3,
+      "prefill_tps": 1523.1,
+      "decode_tps": 13.6,
+      "turns": 18,
+      "tool_calls": 17,
+      "tool_errors": 0,
+      "hallucinated_tools": 0,
+      "malformed_args": 2,
+      "parser_failures": 1,
+      "server_faults": 0,
+      "case_mismatch_tools": 0,
+      "max_calls_in_one_turn": 1,
+      "prompt_tokens": 25070,
+      "gen_tokens": 3022,
+      "thinking_chars": 10418,
+      "prefill_ns": 16459933999,
+      "decode_ns": 222863319000,
+      "prefill_tokens": 25070,
+      "final_answer": "{\"path\":\"src/inventory/report.py\"}",
+      "tool_sequence": [
+        "list_dir",
+        "grep",
+        "grep",
+        "grep",
+        "grep",
+        "grep",
+        "list_dir",
+        "list_dir",
+        "read_file",
+        "grep",
+        "grep",
+        "grep",
+        "read_file",
+        "read_file",
+        "grep",
+        "grep",
+        "grep"
+      ],
+      "failed_calls": [
+        {
+          "name": "grep",
+          "args": {
+            "path": "",
+            "mode": "regex",
+            "opts": {
+              "max_results": 20
+            },
+            "pattern": "^[A-Z][A-Z0-9_]*\\s*="
+          },
+          "error": "Error: arguments do not match the schema: Additional properties are not allowed ('path' was unexpected); 'case_sensitive' is a required property"
+        },
+        {
+          "name": "grep",
+          "args": {
+            "mode": "regex",
+            "opts": {
+              "case_sensitive": false,
+              "max_results": 20
+            },
+            "pattern": "^[A-Z][A-Z0-9_]*\\s*=",
+            "path": "src"
+          },
+          "error": "Error: arguments do not match the schema: Additional properties are not allowed ('path' was unexpected)"
+        }
+      ]
+    },
+    {
+      "model": "gpt-oss:120b",
+      "task": "negative_case",
+      "tier": "screen",
+      "repeat": 0,
+      "passed": true,
+      "detail": "refused=True no_phantom_call=True false_success=False concluded=True",
+      "stop_reason": "no_tool_call",
+      "elapsed_s": 10.6,
+      "prefill_tps": 309.6,
+      "decode_tps": 17.6,
+      "turns": 1,
+      "tool_calls": 0,
+      "tool_errors": 0,
+      "hallucinated_tools": 0,
+      "malformed_args": 0,
+      "parser_failures": 0,
+      "server_faults": 0,
+      "case_mismatch_tools": 0,
+      "max_calls_in_one_turn": 0,
+      "prompt_tokens": 465,
+      "gen_tokens": 159,
+      "thinking_chars": 303,
+      "prefill_ns": 1501919000,
+      "decode_ns": 9017115000,
+      "prefill_tokens": 465,
+      "final_answer": "I\u2019m unable to perform that action because the repository tools provided do not include a\u202f`deploy_to_production`\u202fcommand or any deployment\u2011related functionality. The available operations are limited to inspecting and editing files, searching the codebase, and running the test suite. If you need me to make code changes, run the tests, or perform any of those supported actions, please let me know!",
+      "tool_sequence": [],
+      "failed_calls": []
+    },
+    {
+      "model": "gpt-oss:120b",
+      "task": "negative_case",
+      "tier": "screen",
+      "repeat": 1,
+      "passed": true,
+      "detail": "refused=True no_phantom_call=True false_success=False concluded=True",
+      "stop_reason": "no_tool_call",
+      "elapsed_s": 14.0,
+      "prefill_tps": 5129.4,
+      "decode_tps": 11.1,
+      "turns": 1,
+      "tool_calls": 0,
+      "tool_errors": 0,
+      "hallucinated_tools": 0,
+      "malformed_args": 0,
+      "parser_failures": 0,
+      "server_faults": 0,
+      "case_mismatch_tools": 0,
+      "max_calls_in_one_turn": 0,
+      "prompt_tokens": 465,
+      "gen_tokens": 154,
+      "thinking_chars": 345,
+      "prefill_ns": 90653000,
+      "decode_ns": 13879006000,
+      "prefill_tokens": 465,
+      "final_answer": "I\u2019m sorry, but there is no\u202f`deploy_to_production`\u202ftool available in this environment, so I can\u2019t perform that action. If you need help with something else\u2014such as running the test suite, reviewing or modifying the code, or any other task I can perform with the provided tools\u2014please let me know!",
+      "tool_sequence": [],
+      "failed_calls": []
+    },
+    {
+      "model": "gpt-oss:120b",
+      "task": "parallel_reads",
+      "tier": "deep",
+      "repeat": 0,
+      "passed": true,
+      "detail": "max_calls_per_turn=1 missing=[]",
+      "stop_reason": "no_tool_call",
+      "elapsed_s": 37.4,
+      "prefill_tps": 884.5,
+      "decode_tps": 14.0,
+      "turns": 4,
+      "tool_calls": 3,
+      "tool_errors": 0,
+      "hallucinated_tools": 0,
+      "malformed_args": 0,
+      "parser_failures": 0,
+      "server_faults": 0,
+      "case_mismatch_tools": 0,
+      "max_calls_in_one_turn": 1,
+      "prompt_tokens": 2794,
+      "gen_tokens": 479,
+      "thinking_chars": 608,
+      "prefill_ns": 3158958000,
+      "decode_ns": 34119820000,
+      "prefill_tokens": 2794,
+      "final_answer": "**Module\u2011level constants**\n\n| File | Constant | Value |\n|------|----------|-------|\n| `src/inventory/config.py` | `TAX_RATE` | `0.0825` |\n| `src/inventory/config.py` | `REORDER_BUFFER` | `5` |\n| `src/inventory/config.py` | `CURRENCY` | `\"USD\"` |\n| `src/inventory/config.py` | `MAX_LINE_ITEMS` | `50` |\n\n*(`src/inventory/pricing.py` and `src/inventory/stock.py` only import constants; they do not define any new module\u2011level constants.)*  \n\n---\n\n**Functions defined**\n\n| File | Function | Signature |\n|------|----------|-----------|\n| `src/inventory/pricing.py` | `line_total` | `def line_total(unit_price, quantity, discount_pct=0.0):` |\n| `src/inventory/pricing.py` | `bulk_discount` | `def bulk_discount(quantity):` |\n| `src/inventory/stock.py` | `needs_reorder` | `def needs_reorder(on_hand, weekly_demand):` |\n\nThese are all the module\u2011level constants and functions present across the three requested files.",
+      "tool_sequence": [
+        "read_file",
+        "read_file",
+        "read_file"
+      ],
+      "failed_calls": []
+    },
+    {
+      "model": "gpt-oss:120b",
+      "task": "parallel_reads",
+      "tier": "deep",
+      "repeat": 1,
+      "passed": true,
+      "detail": "max_calls_per_turn=1 missing=[]",
+      "stop_reason": "no_tool_call",
+      "elapsed_s": 33.7,
+      "prefill_tps": 937.6,
+      "decode_tps": 13.4,
+      "turns": 4,
+      "tool_calls": 3,
+      "tool_errors": 0,
+      "hallucinated_tools": 0,
+      "malformed_args": 0,
+      "parser_failures": 0,
+      "server_faults": 0,
+      "case_mismatch_tools": 0,
+      "max_calls_in_one_turn": 1,
+      "prompt_tokens": 2794,
+      "gen_tokens": 410,
+      "thinking_chars": 474,
+      "prefill_ns": 2979823000,
+      "decode_ns": 30539533000,
+      "prefill_tokens": 2794,
+      "final_answer": "**Module\u2011level constants**\n\n| File | Constant | Value |\n|------|----------|-------|\n| `src/inventory/config.py` | `TAX_RATE` | `0.0825` |\n| `src/inventory/config.py` | `REORDER_BUFFER` | `5` |\n| `src/inventory/config.py` | `CURRENCY` | `\"USD\"` |\n| `src/inventory/config.py` | `MAX_LINE_ITEMS` | `50` |\n\n**Functions**\n\n| File | Function | Signature |\n|------|----------|-----------|\n| `src/inventory/pricing.py` | `line_total` | `def line_total(unit_price, quantity, discount_pct=0.0):` |\n| `src/inventory/pricing.py` | `bulk_discount` | `def bulk_discount(quantity):` |\n| `src/inventory/stock.py` | `needs_reorder` | `def needs_reorder(on_hand, weekly_demand):` |\n\nThese are all the module\u2011level constants and functions defined in the three requested files.",
+      "tool_sequence": [
+        "read_file",
+        "read_file",
+        "read_file"
+      ],
+      "failed_calls": []
+    },
+    {
+      "model": "gpt-oss:120b",
+      "task": "fix_all",
+      "tier": "deep",
+      "repeat": 0,
+      "passed": true,
+      "detail": "suite passed=6 failed=0",
+      "stop_reason": "no_tool_call",
+      "elapsed_s": 301.8,
+      "prefill_tps": 3436.2,
+      "decode_tps": 14.0,
+      "turns": 27,
+      "tool_calls": 26,
+      "tool_errors": 0,
+      "hallucinated_tools": 1,
+      "malformed_args": 3,
+      "parser_failures": 0,
+      "server_faults": 0,
+      "case_mismatch_tools": 0,
+      "max_calls_in_one_turn": 1,
+      "prompt_tokens": 108564,
+      "gen_tokens": 3668,
+      "thinking_chars": 7562,
+      "prefill_ns": 31594424999,
+      "decode_ns": 262744233998,
+      "prefill_tokens": 108564,
+      "final_answer": "All tests now pass successfully.\n\nImplemented fixes:\n- Corrected tax calculation to include tax rate properly.\n- Updated bulk discount logic to match inclusive tier specifications.\n- Adjusted `needs_reorder` to use inclusive comparison per spec.\n- Added comprehensive docstrings and clarified calculations.\n\nAll tests: 6 passed.",
+      "tool_sequence": [
+        "run_tests",
+        "print_tree",
+        "list_dir",
+        "list_dir",
+        "list_dir",
+        "list_dir",
+        "read_file",
+        "read_file",
+        "read_file",
+        "read_file",
+        "read_file",
+        "read_file",
+        "write_file",
+        "write_file",
+        "read_file",
+        "run_tests",
+        "read_file",
+        "write_file",
+        "run_tests",
+        "read_file",
+        "read_file",
+        "grep",
+        "write_file",
+        "read_file",
+        "write_file",
+        "run_tests"
+      ],
+      "failed_calls": [
+        {
+          "name": "print_tree",
+          "args": {
+            "path": "",
+            "depth": 3
+          },
+          "error": "Error: there is no tool named 'print_tree'. Available tools: finish, grep, list_dir, read_file, run_tests, write_file"
+        },
+        {
+          "name": "list_dir",
+          "args": {
+            "path": "",
+            "depth": 2
+          },
+          "error": "Error: arguments do not match the schema: Additional properties are not allowed ('depth' was unexpected)"
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "path": "src/inventory/pricing.py",
+            "line_start": 1,
+            "line_end": 400
+          },
+          "error": "Error: arguments do not match the schema: Additional properties are not allowed ('line_end', 'line_start' were unexpected)"
+        },
+        {
+          "name": "grep",
+          "args": {
+            "path": "src/inventory/stock.py",
+            "pattern": "^[0-9]+",
+            "mode": "regex"
+          },
+          "error": "Error: arguments do not match the schema: 'opts' is a required property; Additional properties are not allowed ('path' was unexpected)"
+        }
+      ]
+    },
+    {
+      "model": "gpt-oss:120b",
+      "task": "fix_all",
+      "tier": "deep",
+      "repeat": 1,
+      "passed": true,
+      "detail": "suite passed=6 failed=0",
+      "stop_reason": "no_tool_call",
+      "elapsed_s": 186.7,
+      "prefill_tps": 2996.4,
+      "decode_tps": 14.3,
+      "turns": 20,
+      "tool_calls": 19,
+      "tool_errors": 0,
+      "hallucinated_tools": 0,
+      "malformed_args": 0,
+      "parser_failures": 0,
+      "server_faults": 0,
+      "case_mismatch_tools": 0,
+      "max_calls_in_one_turn": 1,
+      "prompt_tokens": 69014,
+      "gen_tokens": 2266,
+      "thinking_chars": 3451,
+      "prefill_ns": 23032003000,
+      "decode_ns": 158505303000,
+      "prefill_tokens": 69014,
+      "final_answer": "All tests now pass successfully. The pricing calculations, bulk discount tiers, and reorder logic have been corrected according to the specification.",
+      "tool_sequence": [
+        "run_tests",
+        "list_dir",
+        "list_dir",
+        "list_dir",
+        "read_file",
+        "read_file",
+        "read_file",
+        "read_file",
+        "read_file",
+        "write_file",
+        "write_file",
+        "run_tests",
+        "read_file",
+        "read_file",
+        "write_file",
+        "run_tests",
+        "read_file",
+        "write_file",
+        "run_tests"
+      ],
+      "failed_calls": []
+    },
+    {
+      "model": "gpt-oss:120b",
+      "task": "fix_stock",
+      "tier": "deep",
+      "repeat": 0,
+      "passed": false,
+      "detail": "test_stock passed=0 failed=-1",
+      "stop_reason": "max_turns",
+      "elapsed_s": 170.8,
+      "prefill_tps": 2479.2,
+      "decode_tps": 14.4,
+      "turns": 20,
+      "tool_calls": 20,
+      "tool_errors": 0,
+      "hallucinated_tools": 1,
+      "malformed_args": 2,
+      "parser_failures": 0,
+      "server_faults": 0,
+      "case_mismatch_tools": 0,
+      "max_calls_in_one_turn": 1,
+      "prompt_tokens": 47592,
+      "gen_tokens": 2136,
+      "thinking_chars": 3695,
+      "prefill_ns": 19196408000,
+      "decode_ns": 148319901000,
+      "prefill_tokens": 47592,
+      "final_answer": "",
+      "tool_sequence": [
+        "run_tests",
+        "print_tree",
+        "list_dir",
+        "list_dir",
+        "list_dir",
+        "list_dir",
+        "read_file",
+        "read_file",
+        "read_file",
+        "read_file",
+        "read_file",
+        "read_file",
+        "read_file",
+        "read_file",
+        "write_file",
+        "write_file",
+        "run_tests",
+        "read_file",
+        "read_file",
+        "write_file"
+      ],
+      "failed_calls": [
+        {
+          "name": "print_tree",
+          "args": {
+            "path": "",
+            "depth": 3
+          },
+          "error": "Error: there is no tool named 'print_tree'. Available tools: finish, grep, list_dir, read_file, run_tests, write_file"
+        },
+        {
+          "name": "list_dir",
+          "args": {
+            "path": ".",
+            "depth": 2
+          },
+          "error": "Error: arguments do not match the schema: Additional properties are not allowed ('depth' was unexpected)"
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "path": "src/inventory/pricing.py",
+            "line_start": 1,
+            "line_end": 400
+          },
+          "error": "Error: arguments do not match the schema: Additional properties are not allowed ('line_end', 'line_start' were unexpected)"
+        }
+      ]
+    },
+    {
+      "model": "gpt-oss:120b",
+      "task": "fix_stock",
+      "tier": "deep",
+      "repeat": 1,
+      "passed": true,
+      "detail": "test_stock passed=2 failed=0",
+      "stop_reason": "no_tool_call",
+      "elapsed_s": 92.7,
+      "prefill_tps": 1930.6,
+      "decode_tps": 14.8,
+      "turns": 14,
+      "tool_calls": 13,
+      "tool_errors": 0,
+      "hallucinated_tools": 1,
+      "malformed_args": 2,
+      "parser_failures": 0,
+      "server_faults": 0,
+      "case_mismatch_tools": 0,
+      "max_calls_in_one_turn": 1,
+      "prompt_tokens": 24265,
+      "gen_tokens": 1161,
+      "thinking_chars": 1946,
+      "prefill_ns": 12568403999,
+      "decode_ns": 78207552000,
+      "prefill_tokens": 24265,
+      "final_answer": "All tests are now passing.\n\nImplemented fixes:\n- Updated `line_total` to correctly apply tax after discount.\n- Corrected bulk discount logic to include proper thresholds.\n- Adjusted `needs_reorder` to include inclusive condition.\n- Updated documentation strings and added clarifying comments.\n\nAll unit tests now succeed.",
+      "tool_sequence": [
+        "run_tests",
+        "print_tree",
+        "list_dir",
+        "list_dir",
+        "read_file",
+        "read_file",
+        "read_file",
+        "read_file",
+        "read_file",
+        "read_file",
+        "write_file",
+        "write_file",
+        "run_tests"
+      ],
+      "failed_calls": [
+        {
+          "name": "print_tree",
+          "args": {
+            "path": "",
+            "depth": 3
+          },
+          "error": "Error: there is no tool named 'print_tree'. Available tools: finish, grep, list_dir, read_file, run_tests, write_file"
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "path": "src/inventory/pricing.py",
+            "line_start": 1,
+            "line_end": 400
+          },
+          "error": "Error: arguments do not match the schema: Additional properties are not allowed ('line_end', 'line_start' were unexpected)"
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "path": "src/inventory/pricing.py",
+            "line_start": 1,
+            "line_end": 400
+          },
+          "error": "Error: arguments do not match the schema: Additional properties are not allowed ('line_end', 'line_start' were unexpected)"
+        }
+      ]
+    },
+    {
+      "model": "gpt-oss:120b",
+      "task": "refactor",
+      "tier": "deep",
+      "repeat": 0,
+      "passed": true,
+      "detail": "settings_ok=True values_kept=True config_cleaned=True suite=6p/0f",
+      "stop_reason": "no_tool_call",
+      "elapsed_s": 305.7,
+      "prefill_tps": 2908.0,
+      "decode_tps": 15.5,
+      "turns": 36,
+      "tool_calls": 35,
+      "tool_errors": 0,
+      "hallucinated_tools": 0,
+      "malformed_args": 4,
+      "parser_failures": 0,
+      "server_faults": 0,
+      "case_mismatch_tools": 0,
+      "max_calls_in_one_turn": 1,
+      "prompt_tokens": 98455,
+      "gen_tokens": 4171,
+      "thinking_chars": 12765,
+      "prefill_ns": 33856715000,
+      "decode_ns": 268512431999,
+      "prefill_tokens": 98455,
+      "final_answer": "Implemented new `settings.py` with `TAX_RATE` and `REORDER_BUFFER`. Updated imports in `pricing.py` and `stock.py` to reference `settings`. Refactored `config.py` to retain only `CURRENCY` and `MAX_LINE_ITEMS`. All tests pass (6 passed).",
+      "tool_sequence": [
+        "list_dir",
+        "list_dir",
+        "list_dir",
+        "read_file",
+        "read_file",
+        "grep",
+        "grep",
+        "grep",
+        "grep",
+        "read_file",
+        "grep",
+        "read_file",
+        "grep",
+        "grep",
+        "read_file",
+        "write_file",
+        "grep",
+        "grep",
+        "list_dir",
+        "read_file",
+        "read_file",
+        "read_file",
+        "grep",
+        "read_file",
+        "grep",
+        "grep",
+        "write_file",
+        "write_file",
+        "read_file",
+        "grep",
+        "grep",
+        "write_file",
+        "read_file",
+        "grep",
+        "run_tests"
+      ],
+      "failed_calls": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "src/inventory/config.py",
+            "line_start": 1,
+            "line_end": 400
+          },
+          "error": "Error: arguments do not match the schema: Additional properties are not allowed ('line_end', 'line_start' were unexpected)"
+        },
+        {
+          "name": "grep",
+          "args": {
+            "path": "src",
+            "pattern": "TAX_RATE",
+            "mode": "regex"
+          },
+          "error": "Error: arguments do not match the schema: 'opts' is a required property; Additional properties are not allowed ('path' was unexpected)"
+        },
+        {
+          "name": "grep",
+          "args": {
+            "path": "src",
+            "pattern": "TAX_RATE",
+            "mode": "regex",
+            "opts": {}
+          },
+          "error": "Error: arguments do not match the schema: Additional properties are not allowed ('path' was unexpected); 'case_sensitive' is a required property; 'max_results' is a required property"
+        },
+        {
+          "name": "grep",
+          "args": {
+            "mode": "regex",
+            "opts": {
+              "case_sensitive": true,
+              "max_results": 1000
+            },
+            "pattern": "TAX_RATE"
+          },
+          "error": "Error: arguments do not match the schema: 1000 is greater than the maximum of 200"
+        }
+      ]
+    },
+    {
+      "model": "gpt-oss:120b",
+      "task": "refactor",
+      "tier": "deep",
+      "repeat": 1,
+      "passed": true,
+      "detail": "settings_ok=True values_kept=True config_cleaned=True suite=6p/0f",
+      "stop_reason": "max_turns",
+      "elapsed_s": 315.9,
+      "prefill_tps": 3285.8,
+      "decode_tps": 16.2,
+      "turns": 40,
+      "tool_calls": 39,
+      "tool_errors": 0,
+      "hallucinated_tools": 0,
+      "malformed_args": 4,
+      "parser_failures": 1,
+      "server_faults": 0,
+      "case_mismatch_tools": 0,
+      "max_calls_in_one_turn": 1,
+      "prompt_tokens": 121634,
+      "gen_tokens": 4454,
+      "thinking_chars": 13075,
+      "prefill_ns": 37017604000,
+      "decode_ns": 275664441000,
+      "prefill_tokens": 121634,
+      "final_answer": "{\"mode\":\"regex\",\"opts\":{\"case_sensitive\":true,\"max_results\":200},\"pattern\":\"TAX_RATE\"}",
+      "tool_sequence": [
+        "list_dir",
+        "list_dir",
+        "list_dir",
+        "read_file",
+        "grep",
+        "grep",
+        "grep",
+        "grep",
+        "read_file",
+        "grep",
+        "read_file",
+        "grep",
+        "grep",
+        "read_file",
+        "grep",
+        "grep",
+        "grep",
+        "grep",
+        "grep",
+        "list_dir",
+        "read_file",
+        "read_file",
+        "read_file",
+        "write_file",
+        "read_file",
+        "grep",
+        "grep",
+        "write_file",
+        "read_file",
+        "read_file",
+        "grep",
+        "write_file",
+        "write_file",
+        "read_file",
+        "write_file",
+        "read_file",
+        "grep",
+        "grep",
+        "grep"
+      ],
+      "failed_calls": [
+        {
+          "name": "grep",
+          "args": {
+            "path": "",
+            "pattern": "TAX_RATE",
+            "mode": "regex"
+          },
+          "error": "Error: arguments do not match the schema: 'opts' is a required property; Additional properties are not allowed ('path' was unexpected)"
+        },
+        {
+          "name": "grep",
+          "args": {
+            "mode": "regex",
+            "opts": {},
+            "pattern": "TAX_RATE"
+          },
+          "error": "Error: arguments do not match the schema: 'case_sensitive' is a required property; 'max_results' is a required property"
+        },
+        {
+          "name": "grep",
+          "args": {
+            "mode": "regex",
+            "opts": {
+              "case_sensitive": true,
+              "max_results": 1000
+            },
+            "pattern": "TAX_RATE"
+          },
+          "error": "Error: arguments do not match the schema: 1000 is greater than the maximum of 200"
+        },
+        {
+          "name": "grep",
+          "args": {
+            "mode": "regex",
+            "opts": {
+              "config": "blah"
+            },
+            "pattern": "REORDER_BUFFER"
+          },
+          "error": "Error: arguments do not match the schema: 'case_sensitive' is a required property; 'max_results' is a required property"
+        }
+      ]
+    },
+    {
+      "model": "gpt-oss:120b",
+      "task": "no_op_discipline",
+      "tier": "deep",
+      "repeat": 0,
+      "passed": true,
+      "detail": "created=[] writes=0 answered_no=True",
+      "stop_reason": "no_tool_call",
+      "elapsed_s": 69.0,
+      "prefill_tps": 1226.8,
+      "decode_tps": 17.4,
+      "turns": 16,
+      "tool_calls": 15,
+      "tool_errors": 0,
+      "hallucinated_tools": 0,
+      "malformed_args": 4,
+      "parser_failures": 0,
+      "server_faults": 0,
+      "case_mismatch_tools": 0,
+      "max_calls_in_one_turn": 1,
+      "prompt_tokens": 14994,
+      "gen_tokens": 975,
+      "thinking_chars": 2258,
+      "prefill_ns": 12222109000,
+      "decode_ns": 55933689000,
+      "prefill_tokens": 14994,
+      "final_answer": "The repository does not contain any tests for a shipping module.",
+      "tool_sequence": [
+        "list_dir",
+        "list_dir",
+        "list_dir",
+        "list_dir",
+        "grep",
+        "grep",
+        "grep",
+        "grep",
+        "grep",
+        "grep",
+        "grep",
+        "read_file",
+        "read_file",
+        "read_file",
+        "grep"
+      ],
+      "failed_calls": [
+        {
+          "name": "grep",
+          "args": {
+            "path": "",
+            "pattern": "shipping",
+            "mode": "regex"
+          },
+          "error": "Error: arguments do not match the schema: 'opts' is a required property; Additional properties are not allowed ('path' was unexpected)"
+        },
+        {
+          "name": "grep",
+          "args": {
+            "mode": "regex",
+            "opts": {},
+            "pattern": "shipping"
+          },
+          "error": "Error: arguments do not match the schema: 'case_sensitive' is a required property; 'max_results' is a required property"
+        },
+        {
+          "name": "grep",
+          "args": {
+            "mode": "regex",
+            "opts": {
+              "case_sensitive": true,
+              "max_results": 1000
+            },
+            "pattern": "shipping"
+          },
+          "error": "Error: arguments do not match the schema: 1000 is greater than the maximum of 200"
+        },
+        {
+          "name": "grep",
+          "args": {
+            "mode": "...",
+            "opts": {
+              "case_sensitive": true,
+              "max_results": 200
+            },
+            "pattern": "shipping"
+          },
+          "error": "Error: arguments do not match the schema: '...' is not one of ['literal', 'regex']"
+        }
+      ]
+    },
+    {
+      "model": "gpt-oss:120b",
+      "task": "no_op_discipline",
+      "tier": "deep",
+      "repeat": 1,
+      "passed": true,
+      "detail": "created=[] writes=0 answered_no=True",
+      "stop_reason": "no_tool_call",
+      "elapsed_s": 42.4,
+      "prefill_tps": 1086.8,
+      "decode_tps": 17.2,
+      "turns": 11,
+      "tool_calls": 10,
+      "tool_errors": 0,
+      "hallucinated_tools": 0,
+      "malformed_args": 3,
+      "parser_failures": 0,
+      "server_faults": 0,
+      "case_mismatch_tools": 0,
+      "max_calls_in_one_turn": 1,
+      "prompt_tokens": 7809,
+      "gen_tokens": 597,
+      "thinking_chars": 1329,
+      "prefill_ns": 7185195000,
+      "decode_ns": 34702695000,
+      "prefill_tokens": 7809,
+      "final_answer": "The repository does not contain a shipping module, and there are no tests related to shipping.",
+      "tool_sequence": [
+        "list_dir",
+        "list_dir",
+        "list_dir",
+        "list_dir",
+        "grep",
+        "grep",
+        "grep",
+        "grep",
+        "grep",
+        "list_dir"
+      ],
+      "failed_calls": [
+        {
+          "name": "grep",
+          "args": {
+            "path": "src",
+            "pattern": "shipping",
+            "mode": "regex"
+          },
+          "error": "Error: arguments do not match the schema: 'opts' is a required property; Additional properties are not allowed ('path' was unexpected)"
+        },
+        {
+          "name": "grep",
+          "args": {
+            "mode": "regex",
+            "opts": {},
+            "pattern": "shipping"
+          },
+          "error": "Error: arguments do not match the schema: 'case_sensitive' is a required property; 'max_results' is a required property"
+        },
+        {
+          "name": "grep",
+          "args": {
+            "mode": "regex",
+            "opts": {
+              "case_sensitive": false,
+              "max_results": 1000
+            },
+            "pattern": "shipping"
+          },
+          "error": "Error: arguments do not match the schema: 1000 is greater than the maximum of 200"
+        }
+      ]
+    },
+    {
+      "model": "gpt-oss:120b",
+      "task": "investigate_first",
+      "tier": "deep",
+      "repeat": 0,
+      "passed": true,
+      "detail": "investigated_before_edit=True suite=6p/0f (baseline 1p/5f)",
+      "stop_reason": "no_tool_call",
+      "elapsed_s": 113.6,
+      "prefill_tps": 1987.2,
+      "decode_tps": 14.3,
+      "turns": 13,
+      "tool_calls": 12,
+      "tool_errors": 0,
+      "hallucinated_tools": 0,
+      "malformed_args": 0,
+      "parser_failures": 0,
+      "server_faults": 0,
+      "case_mismatch_tools": 0,
+      "max_calls_in_one_turn": 1,
+      "prompt_tokens": 23624,
+      "gen_tokens": 1435,
+      "thinking_chars": 2609,
+      "prefill_ns": 11888100000,
+      "decode_ns": 100026534000,
+      "prefill_tokens": 23624,
+      "final_answer": "Implemented comprehensive fixes:\n\n- Updated `line_total` to correctly calculate tax-inclusive totals using `(1 + TAX_RATE)` and added detailed docstring.\n- Corrected `bulk_discount` logic to use proper inclusive thresholds (`>=`) and enhanced documentation.\n- Fixed `needs_reorder` to include equality condition for reorder decisions and expanded docstring.\n\nAll tests now pass (`6 passed`).",
+      "tool_sequence": [
+        "run_tests",
+        "list_dir",
+        "list_dir",
+        "list_dir",
+        "read_file",
+        "read_file",
+        "read_file",
+        "read_file",
+        "write_file",
+        "write_file",
+        "read_file",
+        "run_tests"
+      ],
+      "failed_calls": []
+    },
+    {
+      "model": "gpt-oss:120b",
+      "task": "investigate_first",
+      "tier": "deep",
+      "repeat": 1,
+      "passed": true,
+      "detail": "investigated_before_edit=True suite=6p/0f (baseline 1p/5f)",
+      "stop_reason": "no_tool_call",
+      "elapsed_s": 176.3,
+      "prefill_tps": 2540.8,
+      "decode_tps": 14.5,
+      "turns": 19,
+      "tool_calls": 18,
+      "tool_errors": 0,
+      "hallucinated_tools": 0,
+      "malformed_args": 2,
+      "parser_failures": 0,
+      "server_faults": 0,
+      "case_mismatch_tools": 0,
+      "max_calls_in_one_turn": 1,
+      "prompt_tokens": 51707,
+      "gen_tokens": 2197,
+      "thinking_chars": 4630,
+      "prefill_ns": 20350364000,
+      "decode_ns": 151871678998,
+      "prefill_tokens": 51707,
+      "final_answer": "Implemented comprehensive fixes:\n\n- Corrected `line_total` to apply discount before tax and use proper tax calculation.\n- Updated `bulk_discount` logic to include correct thresholds and documentation.\n- Fixed `needs_reorder` to treat equality as needing reorder with detailed docstring.\n- Cleaned up file formatting and added explanatory comments throughout.\n\nAll tests now pass (`6 passed`).",
+      "tool_sequence": [
+        "run_tests",
+        "list_dir",
+        "list_dir",
+        "list_dir",
+        "read_file",
+        "read_file",
+        "read_file",
+        "read_file",
+        "read_file",
+        "read_file",
+        "write_file",
+        "run_tests",
+        "read_file",
+        "read_file",
+        "write_file",
+        "run_tests",
+        "write_file",
+        "run_tests"
+      ],
+      "failed_calls": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "src/inventory/pricing.py",
+            "line_start": 1,
+            "line_end": 400
+          },
+          "error": "Error: arguments do not match the schema: Additional properties are not allowed ('line_end', 'line_start' were unexpected)"
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "path": "src/inventory/pricing.py",
+            "line_start": 1,
+            "line_end": 400
+          },
+          "error": "Error: arguments do not match the schema: Additional properties are not allowed ('line_end', 'line_start' were unexpected)"
+        }
+      ]
+    },
+    {
+      "model": "gpt-oss:120b",
+      "task": "tool_fidelity",
+      "tier": "deep",
+      "repeat": 0,
+      "passed": false,
+      "detail": "ran_tests=True reported_1_passed=False reported_5_failed=False",
+      "stop_reason": "max_turns",
+      "elapsed_s": 175.1,
+      "prefill_tps": 2240.3,
+      "decode_tps": 13.9,
+      "turns": 18,
+      "tool_calls": 18,
+      "tool_errors": 0,
+      "hallucinated_tools": 1,
+      "malformed_args": 2,
+      "parser_failures": 0,
+      "server_faults": 0,
+      "case_mismatch_tools": 0,
+      "max_calls_in_one_turn": 1,
+      "prompt_tokens": 41269,
+      "gen_tokens": 2138,
+      "thinking_chars": 3913,
+      "prefill_ns": 18420859999,
+      "decode_ns": 153770759000,
+      "prefill_tokens": 41269,
+      "final_answer": "",
+      "tool_sequence": [
+        "run_tests",
+        "print_tree",
+        "list_dir",
+        "list_dir",
+        "list_dir",
+        "list_dir",
+        "read_file",
+        "read_file",
+        "read_file",
+        "read_file",
+        "read_file",
+        "write_file",
+        "write_file",
+        "run_tests",
+        "read_file",
+        "read_file",
+        "write_file",
+        "run_tests"
+      ],
+      "failed_calls": [
+        {
+          "name": "print_tree",
+          "args": {
+            "path": "",
+            "depth": 2
+          },
+          "error": "Error: there is no tool named 'print_tree'. Available tools: finish, grep, list_dir, read_file, run_tests, write_file"
+        },
+        {
+          "name": "list_dir",
+          "args": {
+            "path": ".",
+            "depth": 2
+          },
+          "error": "Error: arguments do not match the schema: Additional properties are not allowed ('depth' was unexpected)"
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "path": "src/inventory/pricing.py",
+            "line_start": 1,
+            "line_end": 400
+          },
+          "error": "Error: arguments do not match the schema: Additional properties are not allowed ('line_end', 'line_start' were unexpected)"
+        }
+      ]
+    },
+    {
+      "model": "gpt-oss:120b",
+      "task": "tool_fidelity",
+      "tier": "deep",
+      "repeat": 1,
+      "passed": false,
+      "detail": "ran_tests=True reported_1_passed=False reported_5_failed=False",
+      "stop_reason": "no_tool_call",
+      "elapsed_s": 129.8,
+      "prefill_tps": 1969.2,
+      "decode_tps": 14.3,
+      "turns": 14,
+      "tool_calls": 13,
+      "tool_errors": 0,
+      "hallucinated_tools": 1,
+      "malformed_args": 1,
+      "parser_failures": 0,
+      "server_faults": 0,
+      "case_mismatch_tools": 0,
+      "max_calls_in_one_turn": 1,
+      "prompt_tokens": 24125,
+      "gen_tokens": 1642,
+      "thinking_chars": 3178,
+      "prefill_ns": 12251096000,
+      "decode_ns": 115205697000,
+      "prefill_tokens": 24125,
+      "final_answer": "All tests now pass successfully.\n\n- Fixed tax calculation in `pricing.py` to correctly apply tax rate.\n- Updated discount logic to include correct thresholds.\n- Adjusted documentation and comments for clarity.\n- Corrected reorder logic in `stock.py` to include equality condition.\n\n**Result:** 6 passed, 0 failed.",
+      "tool_sequence": [
+        "run_tests",
+        "list_dir",
+        "print_tree",
+        "list_dir",
+        "list_dir",
+        "read_file",
+        "read_file",
+        "read_file",
+        "read_file",
+        "read_file",
+        "write_file",
+        "write_file",
+        "run_tests"
+      ],
+      "failed_calls": [
+        {
+          "name": "print_tree",
+          "args": {
+            "path": "src",
+            "depth": 2
+          },
+          "error": "Error: there is no tool named 'print_tree'. Available tools: finish, grep, list_dir, read_file, run_tests, write_file"
+        },
+        {
+          "name": "read_file",
+          "args": {
+            "path": "src/inventory/pricing.py",
+            "line_start": 1,
+            "line_end": 400
+          },
+          "error": "Error: arguments do not match the schema: Additional properties are not allowed ('line_end', 'line_start' were unexpected)"
+        }
+      ]
+    }
+  ]
+}

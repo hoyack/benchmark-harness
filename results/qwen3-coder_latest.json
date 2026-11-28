@@ -1,0 +1,5 @@
+{
+  "model": "qwen3-coder:latest",
+  "load_failed": true,
+  "error": "500 Internal Server Error"
+}

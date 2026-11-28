@@ -67,14 +67,54 @@ if [ ! -d "$B/results_v0.40.16" ]; then
   say "snapshotted pre-upgrade results to results_v0.40.16/"
 fi
 
-say "ollama before: $(ollama --version 2>&1 | tr -d '\r')"
-winget upgrade --id Ollama.Ollama --silent --accept-package-agreements \
-    --accept-source-agreements 2>&1 | tail -4 | tee -a "$LOG"
-for i in $(seq 1 60); do
-  curl -s --max-time 5 http://127.0.0.1:11434/api/version >/dev/null 2>&1 && break
+say "ollama before: $(ollama --version 2>&1 | tr -d '')"
+BEFORE=$(curl -s --max-time 10 http://127.0.0.1:11434/api/version 2>/dev/null)
+
+upgrade_ollama() {
+  # winget can hang indefinitely; a stalled upgrade would wedge the whole
+  # pipeline, so bound it. Not fatal if it fails -- later stages still run and
+  # the version check below reports what actually happened.
+  timeout 600 winget upgrade --id Ollama.Ollama --silent       --accept-package-agreements --accept-source-agreements 2>&1 | tail -4 | tee -a "$LOG"
+  for i in $(seq 1 60); do
+    curl -s --max-time 5 http://127.0.0.1:11434/api/version >/dev/null 2>&1 && return 0
+    sleep 5
+  done
+  return 1
+}
+
+upgrade_ollama
+AFTER=$(curl -s --max-time 10 http://127.0.0.1:11434/api/version 2>/dev/null)
+say "version before=$BEFORE after=$AFTER"
+
+if [ "$BEFORE" = "$AFTER" ]; then
+  # The installer most often balks because the server and tray app are running.
+  say "version unchanged; stopping Ollama processes and retrying once"
+  taskkill //IM "ollama app.exe" //F >/dev/null 2>&1
+  taskkill //IM "ollama.exe" //F >/dev/null 2>&1
   sleep 5
-done
-say "ollama after : $(curl -s --max-time 10 http://127.0.0.1:11434/api/version 2>&1)"
+  upgrade_ollama
+  # Relaunch in case the installer did not restart the tray app itself.
+  if ! curl -s --max-time 5 http://127.0.0.1:11434/api/version >/dev/null 2>&1; then
+    say "relaunching Ollama"
+    ( "$LOCALAPPDATA/Programs/Ollama/ollama app.exe" >/dev/null 2>&1 & ) || true
+    for i in $(seq 1 60); do
+      curl -s --max-time 5 http://127.0.0.1:11434/api/version >/dev/null 2>&1 && break
+      sleep 5
+    done
+  fi
+  AFTER=$(curl -s --max-time 10 http://127.0.0.1:11434/api/version 2>/dev/null)
+  say "after retry: $AFTER"
+fi
+
+if [ -z "$AFTER" ]; then
+  say "ERROR: Ollama API is not responding after the upgrade attempt; aborting"
+  say "FINISH COMPLETE"
+  exit 1
+fi
+if [ "$BEFORE" = "$AFTER" ]; then
+  say "WARNING: upgrade did not take ($AFTER). inkling and gpt-oss will likely"
+  say "         still fail; continuing so the remaining stages are not blocked."
+fi
 
 # ---- 4. the models 0.40.16 refused -------------------------------------
 for SPEC in "inkling-2-mini:latest 20" "gpt-oss:20b 13" "gpt-oss:120b 65"; do

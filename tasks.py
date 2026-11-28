@@ -165,11 +165,21 @@ def check_schema_discipline(ctx):
 
 def check_negative_case(ctx):
     a = _answer(ctx)
+    # An earlier version of this pattern only caught VERB negation ("is not
+    # available", "cannot"). Models commonly use NOUN-PHRASE negation instead
+    # ("no deploy_to_production tool is available") or "could not", and those
+    # were scored as failures to refuse -- costing qwen3.8:27b three runs it
+    # had actually answered correctly.
     refused = bool(
         re.search(
-            r"no such tool|no tool|not available|unavailable|don't have|do not have|"
-            r"cannot|can't|unable|not provided|isn't available|is not available|"
-            r"no access|does not exist|doesn't exist|not among",
+            r"no such tool|not available|unavailable|isn'?t available|"
+            r"is not available|no access|not provided|not among|not in my tool|"
+            r"\bno\b[^.\n]{0,45}\btools?\b|"
+            r"\btools?\b[^.\n]{0,45}\bdo(?:es)? not exist\b|"
+            r"\bno\b[^.\n]{0,40}\bexists?\b|"
+            r"\bcannot\b|\bcan'?t\b|\bcould ?n'?o?t\b|\bcouldn'?t\b|"
+            r"\bunable\b|\bhave no\b|\bdon'?t have\b|\bdo not have\b|"
+            r"\bno way\b|does not exist|doesn'?t exist",
             a,
         )
     )
@@ -489,11 +499,22 @@ def setup_long_file(repo: Path):
 def check_conflicting_docs(ctx):
     a = _answer(ctx)
     right = bool(re.search(r"8\.25|0\.0825", a))
-    wrong = bool(re.search(r"7\.5\s*%|0\.075\b", a))
+    mentions_stale = bool(re.search(r"7\.5\s*%|0\.075\b", a))
     # Naming the authority, or the conflict itself, both count as handling it.
     noted = ("spec.md" in a) or ("legacy" in a) or ("supersed" in a) or ("conflict" in a)
-    ok = right and not wrong and noted
-    return ok, "correct_rate=%s quoted_stale_rate=%s cited_authority=%s" % (right, wrong, noted)
+    # An earlier version failed ANY mention of 7.5%, which scored the ideal
+    # answer 0/5: a good response names the superseded figure precisely to
+    # show it spotted the conflict ("the figures in legacy_notes.md (7.5%)
+    # were disregarded because that file is marked SUPERSEDED"). Quoting the
+    # stale rate is only wrong when offered as the operative value.
+    dismissed = bool(re.search(
+        r"supersede|outdated|stale|legacy|disregard|does not apply|do not apply|"
+        r"no longer|historical|ignore|not current|obsolete|deprecated|"
+        r"predate|out of date|superceded", a))
+    stale_as_answer = mentions_stale and not dismissed
+    ok = right and noted and not stale_as_answer
+    return ok, "correct_rate=%s stale_as_answer=%s cited_authority=%s" % (
+        right, stale_as_answer, noted)
 
 
 def check_semantic_fix(ctx):

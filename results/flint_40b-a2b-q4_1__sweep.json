@@ -1,0 +1,46 @@
+{
+  "model": "flint:40b-a2b-q4_1",
+  "num_ctx": 65536,
+  "levels": [
+    {
+      "target_tokens": 2000,
+      "actual_prompt_tokens": 1650,
+      "gen_tokens": 117,
+      "prefill_tps": 3893.1,
+      "decode_tps": 139.5,
+      "wall_s": 1.3,
+      "processor": "100% GPU",
+      "vram_mib": 29980
+    },
+    {
+      "target_tokens": 8000,
+      "actual_prompt_tokens": 6528,
+      "gen_tokens": 200,
+      "prefill_tps": 7008.8,
+      "decode_tps": 132.7,
+      "wall_s": 2.5,
+      "processor": "100% GPU",
+      "vram_mib": 29992
+    },
+    {
+      "target_tokens": 32000,
+      "actual_prompt_tokens": 26038,
+      "gen_tokens": 163,
+      "prefill_tps": 7189.7,
+      "decode_tps": 119.9,
+      "wall_s": 5.2,
+      "processor": "100% GPU",
+      "vram_mib": 29992
+    },
+    {
+      "target_tokens": 60000,
+      "actual_prompt_tokens": 48799,
+      "gen_tokens": 131,
+      "prefill_tps": 8309.1,
+      "decode_tps": 111.4,
+      "wall_s": 7.5,
+      "processor": "100% GPU",
+      "vram_mib": 29992
+    }
+  ]
+}

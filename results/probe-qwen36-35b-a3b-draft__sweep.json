@@ -1,0 +1,46 @@
+{
+  "model": "probe-qwen36-35b-a3b-draft",
+  "num_ctx": 65536,
+  "levels": [
+    {
+      "target_tokens": 2000,
+      "actual_prompt_tokens": 1812,
+      "gen_tokens": 200,
+      "prefill_tps": 2584.5,
+      "decode_tps": 149.2,
+      "wall_s": 2.1,
+      "processor": "100% GPU",
+      "vram_mib": 40907
+    },
+    {
+      "target_tokens": 8000,
+      "actual_prompt_tokens": 7154,
+      "gen_tokens": 200,
+      "prefill_tps": 3908.5,
+      "decode_tps": 135.8,
+      "wall_s": 3.4,
+      "processor": "100% GPU",
+      "vram_mib": 40911
+    },
+    {
+      "target_tokens": 32000,
+      "actual_prompt_tokens": 28523,
+      "gen_tokens": 200,
+      "prefill_tps": 3685.5,
+      "decode_tps": 134.6,
+      "wall_s": 9.4,
+      "processor": "100% GPU",
+      "vram_mib": 40911
+    },
+    {
+      "target_tokens": 60000,
+      "actual_prompt_tokens": 53452,
+      "gen_tokens": 200,
+      "prefill_tps": 4608.4,
+      "decode_tps": 131.3,
+      "wall_s": 13.4,
+      "processor": "100% GPU",
+      "vram_mib": 40911
+    }
+  ]
+}
